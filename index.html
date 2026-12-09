@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Recipe Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="site-title">Kitchen &amp; Meal Prep</a>
+      <ul class="nav-tabs">
+        <li class="nav-item">
+          <a href="#breakfast" class="nav-link">Breakfast</a>
+        </li>
+        <li class="nav-item">
+          <a href="#lunch" class="nav-link">Lunch ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="lunch-potato.html">Potato</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#dinner" class="nav-link">Dinner</a>
+        </li>
+        <li class="nav-item">
+          <a href="#dessert" class="nav-link">Dessert</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Recipe &amp; Meal Prep Hub</h1>
+      <p>
+        Browse meal ideas organized by meal time. Hover or click <strong>Lunch</strong> in the top menu to open the <strong>Potato</strong> toppings guide, or jump directly below.
+      </p>
+    </section>
+
+    <section class="category-grid">
+      <div class="category-card" id="breakfast">
+        <h2>Breakfast</h2>
+        <p>Oats, high-protein bowls, and morning prep ideas. (Ready for future recipes)</p>
+      </div>
+
+      <a href="lunch-potato.html" class="category-card" id="lunch">
+        <h2>Lunch → Potato</h2>
+        <p>8 high-volume, high-protein baked potato topping ideas with portion and macro breakdowns.</p>
+      </a>
+
+      <div class="category-card" id="dinner">
+        <h2>Dinner</h2>
+        <p>Instant Pot, Dutch oven, and sheet-pan mains. (Ready for future recipes)</p>
+      </div>
+
+      <div class="category-card" id="dessert">
+        <h2>Dessert</h2>
+        <p>Baked treats and sweet snacks. (Ready for future recipes)</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
