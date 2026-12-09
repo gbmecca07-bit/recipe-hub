@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe | Kitchen &amp; Meal Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="site-title">Kitchen &amp; Meal Prep</a>
+      <ul class="nav-tabs">
+        <li class="nav-item">
+          <a href="index.html#breakfast" class="nav-link">Breakfast</a>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#lunch" class="nav-link active">Lunch ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="lunch-potato.html">Potato</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#dinner" class="nav-link">Dinner</a>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#dessert" class="nav-link">Dessert</a>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#snacks" class="nav-link">Snacks</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="recipe-container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <a href="lunch-potato.html">Lunch: Potato</a> / <span id="crumb-title">Recipe</span>
+    </div>
+
+    <section class="recipe-header">
+      <h1 id="recipe-title">Loading recipe...</h1>
+      <p class="recipe-summary" id="recipe-summary"></p>
+
+      <div class="portion-cards">
+        <div class="portion-box">
+          <h3>Your Portion (1 Serving)</h3>
+          <p id="your-portion-text"></p>
+          <span class="macro-badge" id="your-portion-macros"></span>
+        </div>
+        <div class="portion-box">
+          <h3>His Portion (1 Serving)</h3>
+          <p id="his-portion-text"></p>
+          <span class="macro-badge" id="his-portion-macros"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="multiplier-bar">
+      <div class="multiplier-controls">
+        <label for="batch-multiplier">Batch Multiplier:</label>
+        <input type="number" id="batch-multiplier" value="1" min="0.1" max="20" step="0.1" />
+        <button type="button" class="preset-btn" data-mult="0.2">0.2× (1 + 1)</button>
+        <button type="button" class="preset-btn" data-mult="0.5">0.5× (2.5 + 2.5)</button>
+        <button type="button" class="preset-btn" data-mult="1">1× (5 + 5)</button>
+        <button type="button" class="preset-btn" data-mult="2">2× (10 + 10)</button>
+      </div>
+      <div class="servings-readout" id="servings-readout">
+        Makes <strong>5 servings for you</strong> + <strong>5 servings for him</strong> (10 potatoes total)
+      </div>
+    </section>
+
+    <section class="recipe-layout">
+      <div class="recipe-panel">
+        <h2>Batch Ingredients</h2>
+        <ul class="ingredient-list" id="ingredient-list"></ul>
+      </div>
+
+      <div class="recipe-panel">
+        <h2>Topping &amp; Assembly Instructions</h2>
+        <ol class="instruction-list" id="instruction-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="recipes-data.js"></script>
+  <script src="recipe.js"></script>
+</body>
+</html>
