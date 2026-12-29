@@ -2,15 +2,31 @@
   const params = new URLSearchParams(window.location.search);
   const recipeId = params.get("id") || "chili-cabbage";
   const baseType = params.get("base") === "rice" ? "rice" : "potato";
-  const recipe = RECIPES[recipeId];
-  if (!recipe) return;
+  const recipe = typeof RECIPES !== "undefined" ? RECIPES[recipeId] : null;
+
+  if (!recipe) {
+    document.title = "Recipe Not Found | Kitchen & Meal Prep";
+    const titleEl = document.getElementById("recipe-title");
+    const summaryEl = document.getElementById("recipe-summary");
+    const crumbTitle = document.getElementById("crumb-title");
+    if (titleEl) titleEl.textContent = "Recipe not found";
+    if (crumbTitle) crumbTitle.textContent = "Not Found";
+    if (summaryEl) {
+      summaryEl.innerHTML = `No entry for <code>${recipeId}</code> exists in <code>recipes-data.js</code>. <a href="lunch-potato.html" class="recipe-link">Back to Potato Lunch</a> or <a href="lunch-rice.html" class="recipe-link">Back to Rice Lunch</a>.`;
+    }
+    const switchPotato = document.getElementById("switch-potato");
+    const switchRice = document.getElementById("switch-rice");
+    if (switchPotato) switchPotato.style.display = "none";
+    if (switchRice) switchRice.style.display = "none";
+    return;
+  }
 
   let currentMultiplier = 1;
   const isRice = baseType === "rice";
   const isLunch = !recipe.category || recipe.category === "lunch";
 
   document.getElementById("crumb-parent").textContent = isLunch ? (isRice ? "Lunch: Rice" : "Lunch: Potato") : (recipe.category || "Recipes");
-  document.getElementById("crumb-parent").href = isLunch ? (isRice ? "lunch-rice.html" : "lunch-potato.html") : "dinner.html";
+  document.getElementById("crumb-parent").href = isLunch ? (isRice ? "lunch-rice.html" : "lunch-potato.html") : (recipe.category === "sides" ? "sides.html" : "dinner.html");
 
   const switchPotato = document.getElementById("switch-potato");
   const switchRice = document.getElementById("switch-rice");
@@ -43,9 +59,13 @@
     summaryEl.insertAdjacentElement("afterend", banner);
   }
 
-  document.getElementById("your-portion-text").textContent = recipe.yourToppingText ? `${recipe.yourToppingText} + ${isRice ? "1/2 cup cooked rice" : "5–6 oz potato"}` : (recipe.yourPortion || "");
+  document.getElementById("your-portion-text").textContent = recipe.yourToppingText
+    ? `${recipe.yourToppingText} + ${isRice ? "1/2 cup cooked rice" : "5–6 oz potato"}`
+    : (recipe.yourPortion || "");
   document.getElementById("your-portion-macros").textContent = (isRice ? recipe.yourRiceMacros : recipe.yourPotatoMacros) || recipe.yourMacros || "";
-  document.getElementById("his-portion-text").textContent = recipe.hisToppingText ? `${recipe.hisToppingText} + ${isRice ? "1 cup cooked rice" : "10–12 oz potato"}` : (recipe.hisPortion || "");
+  document.getElementById("his-portion-text").textContent = recipe.hisToppingText
+    ? `${recipe.hisToppingText} + ${isRice ? "1 cup cooked rice" : "10–12 oz potato"}`
+    : (recipe.hisPortion || "");
   document.getElementById("his-portion-macros").textContent = (isRice ? recipe.hisRiceMacros : recipe.hisPotatoMacros) || recipe.hisMacros || "";
 
   const ingredientListEl = document.getElementById("ingredient-list");
