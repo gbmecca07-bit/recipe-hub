@@ -36,7 +36,7 @@ const RECIPES = {
     hisRiceMacros: "~810 kcal, ~78g protein",
     ingredients: [
       { qty: 5.75, unit: "lbs", name: "boneless skinless chicken breast" },
-      { qty: 12.5, unit: "cups", name: "broccoli florets" },
+      { qty: 12.5, unit: "cups (~4–5 lbs crowns or 4–5 12-oz bags)", name: "broccoli florets" },
       { qty: 0.75, unit: "cup", name: "buffalo hot sauce" },
       { qty: 2.5, unit: "cups", name: "Greek yogurt ranch dressing" },
       { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheddar (for His Portions)" }
@@ -57,7 +57,7 @@ const RECIPES = {
     hisPotatoMacros: "~750–800 kcal, ~55g protein",
     hisRiceMacros: "~700–750 kcal, ~53g protein",
     ingredients: [
-      { qty: 7.5, unit: "cups", name: "black beans, rinsed" },
+      { qty: 7.5, unit: "cups (~5 15-oz cans black beans, drained/rinsed)", name: "black beans, rinsed" },
       { qty: 10, unit: "cups", name: "fresh spinach" },
       { qty: 30, unit: "oz", name: "cooked diced chicken breast (for His Portions)" },
       { qty: 2.5, unit: "cups", name: "salsa" },
@@ -85,7 +85,7 @@ const RECIPES = {
       { qty: 3, unit: "tbsp", name: "tomato paste" },
       { qty: 2, unit: "tbsp", name: "Worcestershire sauce" },
       { qty: 2, unit: "cups", name: "low-sodium beef or chicken broth" },
-      { qty: 5, unit: "cups", name: "peas, carrots, and corn/green beans" }
+      { qty: 5, unit: "cups (~2 16-oz bags mixed veggies)", name: "peas, carrots, and corn/green beans" }
     ],
     instructions: [
       "Sauté onions and garlic, brown turkey, stir in tomato paste, Worcestershire, broth, and veggies, and simmer until thickened.",
@@ -104,7 +104,7 @@ const RECIPES = {
     hisRiceMacros: "~700–750 kcal, ~53g protein",
     ingredients: [
       { qty: 4.75, unit: "lbs", name: "thinly sliced sirloin steak" },
-      { qty: 12.5, unit: "cups", name: "sliced bell peppers, onions, and mushrooms" },
+      { qty: 12.5, unit: "cups (~6–7 bell peppers + 2–3 large onions + 16–24 oz mushrooms)", name: "sliced bell peppers, onions, and mushrooms" },
       { qty: 15, unit: "slices", name: "reduced-fat Provolone cheese" },
       { qty: 2, unit: "tbsp", name: "olive or avocado oil" }
     ],
@@ -125,7 +125,7 @@ const RECIPES = {
     hisRiceMacros: "~650–710 kcal, ~63g protein",
     ingredients: [
       { qty: 5.25, unit: "lbs", name: "boneless skinless chicken breast, diced" },
-      { qty: 20, unit: "cups", name: "broccoli florets" },
+      { qty: 20, unit: "cups (~6.5–7.5 lbs crowns or 6–7 12-oz bags)", name: "broccoli florets" },
       { qty: 3, unit: "cups", name: "plain Greek yogurt + sharp cheddar sauce base" },
       { qty: 1.25, unit: "cups", name: "extra shredded cheddar (for His Portions)" }
     ],
@@ -146,7 +146,7 @@ const RECIPES = {
     hisRiceMacros: "~680–740 kcal, ~58g protein",
     ingredients: [
       { qty: 5.5, unit: "lbs", name: "lean pork loin, shredded" },
-      { qty: 12.5, unit: "cups", name: "sliced bell peppers and onions" },
+      { qty: 12.5, unit: "cups (~6–7 bell peppers + 2–3 large onions)", name: "sliced bell peppers and onions" },
       { qty: 3, unit: "cups", name: "pico de gallo" },
       { qty: 2.25, unit: "cups", name: "plain Greek yogurt" }
     ],
@@ -167,7 +167,7 @@ const RECIPES = {
     hisRiceMacros: "~700–760 kcal, ~58g protein",
     ingredients: [
       { qty: 5, unit: "lbs", name: "chicken breast, marinated in lemon, garlic & oregano" },
-      { qty: 7.5, unit: "cups", name: "diced cucumber and tomato" },
+      { qty: 7.5, unit: "cups (~3–4 English cucumbers + 6–8 Roma tomatoes)", name: "diced cucumber and tomato" },
       { qty: 3, unit: "cups", name: "tzatziki" },
       { qty: 1, unit: "cup", name: "reduced-fat crumbled feta" }
     ],
@@ -190,7 +190,7 @@ const RECIPES = {
       { qty: 5.75, unit: "lbs", name: "chicken breast/thigh mix" },
       { qty: 0.75, unit: "cup", name: "soy sauce" },
       { qty: 0.5, unit: "cup", name: "cane or white vinegar" },
-      { qty: 12.5, unit: "cups", name: "shredded cabbage, sautéed with garlic" },
+      { qty: 12.5, unit: "cups (~2 medium green cabbages or 2–3 14-oz bags)", name: "shredded cabbage, sautéed with garlic" },
       { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)" }
     ],
     instructions: [
@@ -256,7 +256,7 @@ const RECIPES = {
       { qty: 0.5, unit: "cup", name: "low-sodium soy sauce" },
       { qty: 3, unit: "tbsp", name: "rice vinegar (for pork)" },
       { qty: 3.5, unit: "tbsp", name: "rice vinegar (for slaw)" },
-      { qty: 12.5, unit: "cups", name: "coleslaw mix (~2 standard 14–16 oz bags)" },
+      { qty: 12.5, unit: "cups (~2–3 14–16 oz bags coleslaw mix)", name: "coleslaw mix" },
       { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)" }
     ],
     instructions: [
@@ -276,7 +276,7 @@ const RECIPES = {
     hisRiceMacros: "~710–760 kcal, ~58g protein",
     ingredients: [
       { qty: 3, unit: "lbs", name: "93/7 lean ground turkey" },
-      { qty: 5, unit: "cups", name: "cooked brown/green lentils" },
+      { qty: 5, unit: "cups (~2 cups dry lentils or 3 15-oz cans, rinsed)", name: "cooked brown/green lentils" },
       { qty: 3, unit: "cups", name: "tomato sauce + Worcestershire + mustard" },
       { qty: 2, unit: "cups", name: "plain Greek yogurt" }
     ],
@@ -298,8 +298,8 @@ const RECIPES = {
     ingredients: [
       { qty: 5, unit: "lbs", name: "chicken breast, shredded" },
       { qty: 1.5, unit: "cups", name: "no-sugar-added BBQ sauce" },
-      { qty: 3.75, unit: "cups", name: "pinto beans, rinsed" },
-      { qty: 7.5, unit: "cups", name: "Greek yogurt coleslaw" }
+      { qty: 3.75, unit: "cups (~2.5–3 15-oz cans pinto beans, drained/rinsed)", name: "pinto beans, rinsed" },
+      { qty: 7.5, unit: "cups (~1.5 16-oz bags slaw mix + 1.5 cups Greek yogurt dressing)", name: "Greek yogurt coleslaw" }
     ],
     instructions: [
       "Toss shredded chicken with BBQ sauce and warm pinto beans.",
@@ -319,7 +319,7 @@ const RECIPES = {
     ingredients: [
       { qty: 5.75, unit: "lbs", name: "lean pork loin" },
       { qty: 0.75, unit: "cup", name: "soy sauce + calamansi/lemon juice" },
-      { qty: 7.5, unit: "cups", name: "sliced onions, caramelized" },
+      { qty: 7.5, unit: "cups (~4–5 large yellow/sweet onions)", name: "sliced onions, caramelized" },
       { qty: 5, unit: "large", name: "eggs (for His Portions)" }
     ],
     instructions: [
@@ -340,7 +340,7 @@ const RECIPES = {
     ingredients: [
       { qty: 5.75, unit: "lbs", name: "chicken breast" },
       { qty: 1.5, unit: "cups", name: "light teriyaki glaze" },
-      { qty: 12.5, unit: "cups", name: "sesame cabbage slaw" },
+      { qty: 12.5, unit: "cups (~2–3 14-oz bags slaw mix + sesame dressing)", name: "sesame cabbage slaw" },
       { qty: 5, unit: "large", name: "eggs (for His Portions)" }
     ],
     instructions: [
@@ -360,7 +360,7 @@ const RECIPES = {
     hisRiceMacros: "~690–740 kcal, ~74g protein",
     ingredients: [
       { qty: 7.5, unit: "cups", name: "cottage cheese, whipped" },
-      { qty: 6, unit: "cups", name: "chopped spinach & artichoke hearts" },
+      { qty: 6, unit: "cups (~10 oz frozen chopped spinach + 2 14-oz cans artichoke hearts)", name: "chopped spinach & artichoke hearts" },
       { qty: 30, unit: "oz", name: "cooked chicken (for His Portions)" },
       { qty: 1, unit: "cup", name: "grated Parmesan" }
     ],
@@ -381,7 +381,7 @@ const RECIPES = {
     hisRiceMacros: "~720–770 kcal, ~68g protein",
     ingredients: [
       { qty: 5.75, unit: "lbs", name: "93/7 lean ground turkey" },
-      { qty: 12.5, unit: "cups", name: "steamed broccoli" },
+      { qty: 12.5, unit: "cups (~4–5 lbs crowns or 4–5 12-oz bags)", name: "steamed broccoli" },
       { qty: 0.75, unit: "cup", name: "honey-garlic-soy sauce" },
       { qty: 5, unit: "large", name: "eggs (for His Portions)" }
     ],
