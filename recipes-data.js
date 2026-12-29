@@ -47,5 +47,44 @@ const RECIPES = {
       "Pressure-cook pork with gochujang, soy sauce, vinegar, garlic, and ginger; shred and toss in glaze.",
       "Keep coleslaw dry during prep; dress right before serving."
     ]
+  },
+  "cream-cheese-cornbread-muffins": {
+    category: "sides",
+    cuisine: "American",
+    title: "Cream Cheese Cornbread Muffins",
+    summary: "Soft, slightly sweet cornbread muffins topped with a creamy cheesecake-style center (10 muffins total; ~223 kcal per muffin on original card).",
+    author: "Julie Maestre (Cooked by Julie)",
+    sourceUrl: "https://www.cookedbyjulie.com/cream-cheese-cornbread-muffins/",
+    added: [],
+    removed: [],
+    yourPortion: "1 muffin (~223 kcal base; fits ~18–20% of a 1,200 kcal deficit day)",
+    yourMacros: "~223 kcal, ~4g protein",
+    hisPortion: "1–2 muffins (~223–446 kcal base; fits ~11–22% of a 2,000 kcal deficit day)",
+    hisMacros: "~223–446 kcal, ~4–8g protein",
+    ingredients: [
+      { qty: 1, unit: "cup", name: "all-purpose flour (batter)" },
+      { qty: 0.5, unit: "cup", name: "cornmeal" },
+      { qty: 0.5, unit: "cup", name: "granulated sugar (batter)" },
+      { qty: 2.25, unit: "tsp", name: "baking powder" },
+      { qty: 0.5, unit: "tsp", name: "salt" },
+      { qty: 4, unit: "tbsp", name: "unsalted butter, melted" },
+      { qty: 0.25, unit: "cup", name: "vegetable oil" },
+      { qty: 0.5, unit: "cup", name: "whole milk" },
+      { qty: 2, unit: "large", name: "eggs" },
+      { qty: 4, unit: "oz", name: "cream cheese, softened (topping)" },
+      { qty: 2, unit: "tbsp", name: "granulated sugar (topping)" },
+      { qty: 1, unit: "tsp", name: "all-purpose flour (topping)" }
+    ],
+    instructions: [
+      "Preheat oven to 350°F and line a muffin pan with 10 muffin liners.",
+      "In a large bowl, whisk together the flour, cornmeal, baking powder, and salt.",
+      "In a separate bowl, whisk together the melted butter, vegetable oil, granulated sugar, milk, and eggs until well combined.",
+      "Add the wet ingredients to the dry ingredients and mix just until combined—do not overmix.",
+      "Divide the batter evenly among the 10 prepared muffin cups.",
+      "In a small bowl, mix the softened cream cheese, 2 tbsp granulated sugar, and 1 tsp flour until smooth.",
+      "Using a mini cookie scoop, add about 1/2 tablespoon of the cream cheese mixture on top of each muffin.",
+      "Bake for 13–14 minutes at 350°F until set and a toothpick inserted into the cornbread comes out clean.",
+      "Cool in the pan for a few minutes before transferring to a wire rack; serve warm."
+    ]
   }
 };

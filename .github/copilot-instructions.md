@@ -16,9 +16,10 @@ Every HTML page shares the exact top navigation bar:
   1. `Breakfast` (`index.html#breakfast`)
   2. `Lunch ▾` (`lunch-potato.html`) -> dropdown items: `Potato` (`lunch-potato.html`), `Rice` (`lunch-rice.html`)
   3. `Dinner` (`dinner.html`)
-  4. `Dessert` (`index.html#dessert`)
-  5. `Snacks` (`index.html#snacks`)
-  6. `Saved Links` (`saved-links.html`)
+  4. `Sides` (`sides.html`)
+  5. `Dessert` (`index.html#dessert`)
+  6. `Snacks` (`index.html#snacks`)
+  7. `Saved Links` (`saved-links.html`)
 
 ## Recipe & Data Rules
 - **Individual Spices Required:** Never combine multiple spices or seasonings onto a single line item. Always list each spice, herb, and seasoning separately with its own exact numeric `qty` and `unit` in `recipes-data.js`.
