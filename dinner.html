@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinner Recipes | Kitchen &amp; Meal Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="site-title">Kitchen &amp; Meal Prep</a>
+      <ul class="nav-tabs">
+        <li class="nav-item"><a href="index.html#breakfast" class="nav-link">Breakfast</a></li>
+        <li class="nav-item">
+          <a href="lunch-potato.html" class="nav-link">Lunch ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="lunch-potato.html">Potato</a></li>
+            <li><a href="lunch-rice.html">Rice</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="dinner.html" class="nav-link active">Dinner</a></li>
+        <li class="nav-item"><a href="index.html#dessert" class="nav-link">Dessert</a></li>
+        <li class="nav-item"><a href="index.html#snacks" class="nav-link">Snacks</a></li>
+        <li class="nav-item"><a href="saved-links.html" class="nav-link">Saved Links</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Dinner</div>
+    <h1>Dinner Recipes</h1>
+    <p style="color: var(--text-secondary);">Filter dinners by protein or cuisine, or search by keyword.</p>
+    <div class="search-box"><span>🔍</span><input type="search" id="dinner-search" placeholder="Search dinners..." /></div>
+    <div class="filter-group"><span class="filter-label">Filter by Protein</span><div class="chip-row" id="protein-filters"></div></div>
+    <div class="filter-group"><span class="filter-label">Filter by Cuisine</span><div class="chip-row" id="cuisine-filters"></div></div>
+    <div id="dinner-grid" class="search-results-list" style="margin-top: 1.5rem;"></div>
+  </main>
+  <script src="recipes-data.js"></script>
+  <script>
+    (function () {
+      const dinnerEntries = Object.entries(RECIPES).filter(([, r]) => r.category === "dinner");
+      const grid = document.getElementById("dinner-grid");
+      const proteinContainer = document.getElementById("protein-filters");
+      const cuisineContainer = document.getElementById("cuisine-filters");
+      const searchInput = document.getElementById("dinner-search");
+      let selectedProtein = "All", selectedCuisine = "All";
+      const proteins = ["All", ...new Set(dinnerEntries.map(([, r]) => r.protein).filter(Boolean))];
+      const cuisines = ["All", ...new Set(dinnerEntries.map(([, r]) => r.cuisine).filter(Boolean))];
+      function renderChips(container, items, activeValue, onSelect) {
+        container.innerHTML = "";
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `pill-btn${item === activeValue ? " primary" : ""}`;
+          btn.textContent = item;
+          btn.addEventListener("click", () => onSelect(item));
+          container.appendChild(btn);
+        });
+      }
+      function renderDinners() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = dinnerEntries.filter(([, r]) => {
+          const haystack = [r.title, r.summary, r.protein, r.cuisine, r.author, ...(r.ingredients || []).map((i) => i.name)].filter(Boolean).join(" ").toLowerCase();
+          return (selectedProtein === "All" || r.protein === selectedProtein) && (selectedCuisine === "All" || r.cuisine === selectedCuisine) && (!q || haystack.includes(q));
+        });
+        grid.innerHTML = filtered.length ? "" : '<p style="color: var(--text-secondary);">No dinner recipes yet. Share a link in chat to add your first dinner!</p>';
+        filtered.forEach(([id, r]) => {
+          const card = document.createElement("a");
+          card.href = `recipe.html?id=${id}`;
+          card.className = "search-result-card";
+          card.innerHTML = `<h3>${r.title}</h3><p>${r.protein || "—"} · ${r.cuisine || "—"}</p>`;
+          grid.appendChild(card);
+        });
+      }
+      function update() {
+        renderChips(proteinContainer, proteins, selectedProtein, (v) => { selectedProtein = v; update(); });
+        renderChips(cuisineContainer, cuisines, selectedCuisine, (v) => { selectedCuisine = v; update(); });
+        renderDinners();
+      }
+      searchInput.addEventListener("input", renderDinners);
+      update();
+    })();
+  </script>
+</body>
+</html>

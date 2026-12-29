@@ -11,25 +11,18 @@
     <nav class="nav-container">
       <a href="index.html" class="site-title">Kitchen &amp; Meal Prep</a>
       <ul class="nav-tabs">
+        <li class="nav-item"><a href="index.html#breakfast" class="nav-link">Breakfast</a></li>
         <li class="nav-item">
-          <a href="#breakfast" class="nav-link">Breakfast</a>
-        </li>
-        <li class="nav-item">
-          <a href="#lunch" class="nav-link">Lunch ▾</a>
+          <a href="lunch-potato.html" class="nav-link">Lunch ▾</a>
           <ul class="dropdown-menu">
             <li><a href="lunch-potato.html">Potato</a></li>
             <li><a href="lunch-rice.html">Rice</a></li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a href="#dinner" class="nav-link">Dinner</a>
-        </li>
-        <li class="nav-item">
-          <a href="#dessert" class="nav-link">Dessert</a>
-        </li>
-        <li class="nav-item">
-          <a href="#snacks" class="nav-link">Snacks</a>
-        </li>
+        <li class="nav-item"><a href="dinner.html" class="nav-link">Dinner</a></li>
+        <li class="nav-item"><a href="index.html#dessert" class="nav-link">Dessert</a></li>
+        <li class="nav-item"><a href="index.html#snacks" class="nav-link">Snacks</a></li>
+        <li class="nav-item"><a href="saved-links.html" class="nav-link">Saved Links</a></li>
       </ul>
     </nav>
   </header>
@@ -38,36 +31,55 @@
     <section class="hero">
       <h1>Recipe &amp; Meal Prep Hub</h1>
       <p>
-        Browse meal-prep ideas organized by meal time. Hover or click <strong>Lunch</strong> in the top menu to choose between <strong>Potato</strong> and <strong>Rice</strong> bases—every recipe includes a custom batch multiplier dialog and individually measured spices.
+        Calibrated for your <strong>1,200 kcal</strong> and his <strong>2,000 kcal</strong> daily calorie deficits. Search any recipe, ingredient, protein, cuisine, or author below.
       </p>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="search" id="global-search-input" placeholder="Search recipes, ingredients, proteins, cuisines..." aria-label="Search recipes" />
+      </div>
+      <div id="global-search-results" class="search-results-list"></div>
     </section>
 
     <section class="category-grid">
-      <div class="category-card" id="breakfast">
-        <h2>Breakfast</h2>
-        <p>Overnight oats, high-protein bowls, and morning prep ideas. (Ready for future recipes)</p>
-      </div>
+      <div class="category-card" id="breakfast"><h2>Breakfast</h2><p>Overnight oats, high-protein bowls, and morning prep ideas.</p></div>
+      <a href="lunch-potato.html" class="category-card" id="lunch"><h2>Lunch</h2><p>18 high-volume toppings for baked potatoes or calorie-deficit rice bowls with 5+5 batch prep calculators.</p></a>
+      <a href="dinner.html" class="category-card" id="dinner"><h2>Dinner</h2><p>Browse dinners organized by protein and cuisine.</p></a>
+      <div class="category-card" id="dessert"><h2>Dessert</h2><p>High-protein treats and sweet evening bites.</p></div>
+      <div class="category-card" id="snacks"><h2>Snacks</h2><p>Grab-and-go preps and Greek yogurt bowls.</p></div>
+      <a href="saved-links.html" class="category-card"><h2>Saved Links</h2><p>External recipes with original author credit, source links, and your Added / Removed edits.</p></a>
+    </section>
 
-      <a href="lunch-potato.html" class="category-card" id="lunch">
-        <h2>Lunch</h2>
-        <p>18 high-volume, high-protein toppings for baked potatoes or calorie-deficit rice bowls with 5+5 batch prep calculators.</p>
-      </a>
-
-      <div class="category-card" id="dinner">
-        <h2>Dinner</h2>
-        <p>Instant Pot, Dutch oven, and sheet-pan mains. (Ready for future recipes)</p>
-      </div>
-
-      <div class="category-card" id="dessert">
-        <h2>Dessert</h2>
-        <p>Baked treats and sweet evening bites. (Ready for future recipes)</p>
-      </div>
-
-      <div class="category-card" id="snacks">
-        <h2>Snacks</h2>
-        <p>High-protein bites, Greek yogurt bowls, and grab-and-go preps. (Ready for future recipes)</p>
-      </div>
+    <section class="tree-panel">
+      <h2>Site Category Tree</h2>
+      <ul class="category-tree">
+        <li>
+          <strong>Kitchen &amp; Meal Prep</strong>
+          <ul>
+            <li><a href="#breakfast">Breakfast</a> <span class="tree-meta">(Ready for recipes)</span></li>
+            <li>
+              <a href="lunch-potato.html">Lunch</a>
+              <ul>
+                <li><a href="lunch-potato.html">Potato Base</a> <span class="tree-meta">(18 recipes · 5–6 oz yours / 10–12 oz his)</span></li>
+                <li><a href="lunch-rice.html">Rice Base</a> <span class="tree-meta">(18 recipes · 1/2 cup yours / 1 cup his)</span></li>
+              </ul>
+            </li>
+            <li>
+              <a href="dinner.html">Dinner</a>
+              <ul>
+                <li>By Protein <span class="tree-meta">(Chicken, Pork, Beef, Turkey, Seafood, Vegetarian)</span></li>
+                <li>By Cuisine <span class="tree-meta">(Filipino, Korean, Italian, Mexican, American, etc.)</span></li>
+              </ul>
+            </li>
+            <li><a href="#dessert">Dessert</a> <span class="tree-meta">(Ready for recipes)</span></li>
+            <li><a href="#snacks">Snacks</a> <span class="tree-meta">(Ready for recipes)</span></li>
+            <li><a href="saved-links.html">Saved Links</a> <span class="tree-meta">(External recipes with author credit &amp; Added/Removed edits)</span></li>
+          </ul>
+        </li>
+      </ul>
     </section>
   </main>
+
+  <script src="recipes-data.js"></script>
+  <script src="search.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 :root {
   /* Material Design 2 Dark Theme Surfaces (Warm Charcoal Elevation) */
   --bg: #121212;
-  --surface-1: #1e1b1c;   /* Navbar & subtle containers */
-  --surface-2: #242122;   /* Cards, table wrapper, panels */
-  --surface-3: #2d292a;   /* Dropdowns, dialogs, elevated hover */
+  --surface-1: #1e1b1c;
+  --surface-2: #242122;
+  --surface-3: #2d292a;
   --overlay-hover: rgba(255, 255, 255, 0.05);
 
   /* Text Hierarchy */
@@ -11,7 +11,7 @@
   --text-secondary: rgba(255, 255, 255, 0.64);
   --text-disabled: rgba(255, 255, 255, 0.38);
 
-  /* Accents from your Material Dark Theme reference */
+  /* Accents */
   --primary: #f48fb1;
   --primary-soft: rgba(244, 143, 177, 0.14);
   --primary-hover: #f8bbd0;
@@ -36,7 +36,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Top App Bar */
 header {
   background-color: var(--surface-1);
   border-bottom: 1px solid var(--border);
@@ -61,7 +60,6 @@ header {
 .site-title {
   font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
   color: var(--primary);
   text-decoration: none;
 }
@@ -84,10 +82,10 @@ header {
   text-decoration: none;
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  padding: 0.65rem 1rem;
+  padding: 0.65rem 0.9rem;
   border-bottom: 2px solid transparent;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   cursor: pointer;
@@ -104,7 +102,6 @@ header {
   border-bottom-color: var(--primary);
 }
 
-/* Dropdown Menu */
 .dropdown-menu {
   display: none;
   position: absolute;
@@ -132,7 +129,6 @@ header {
   text-decoration: none;
   border-radius: 6px;
   font-size: 0.93rem;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .dropdown-menu a:hover {
@@ -140,7 +136,6 @@ header {
   color: var(--primary);
 }
 
-/* Main Layout */
 main {
   max-width: 1160px;
   margin: 2.25rem auto;
@@ -163,12 +158,12 @@ main {
 
 .hero p {
   color: var(--text-secondary);
-  max-width: 680px;
+  max-width: 720px;
 }
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
 }
 
@@ -200,11 +195,11 @@ main {
   color: var(--text-secondary);
 }
 
-/* Base Switcher Pills (Potato / Rice) */
 .base-switcher {
   display: inline-flex;
   gap: 0.6rem;
   margin: 1rem 0 0.25rem;
+  flex-wrap: wrap;
 }
 
 .pill-btn {
@@ -216,13 +211,11 @@ main {
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--border);
   background-color: var(--surface-2);
   color: var(--text);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .pill-btn:hover {
@@ -236,17 +229,6 @@ main {
   border-color: var(--primary);
 }
 
-.pill-btn.primary:hover {
-  background-color: var(--primary-hover);
-}
-
-.pill-btn.teal {
-  background-color: var(--secondary);
-  color: #121212;
-  border-color: var(--secondary);
-}
-
-/* Tables */
 .table-wrapper {
   background-color: var(--surface-2);
   border: 1px solid var(--border);
@@ -290,7 +272,6 @@ tbody tr:hover td {
   color: var(--primary);
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.15s ease;
 }
 
 .recipe-link:hover {
@@ -320,11 +301,6 @@ tbody tr:hover td {
   text-decoration: none;
 }
 
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-/* Recipe Page */
 .recipe-header {
   background-color: var(--surface-2);
   border: 1px solid var(--border);
@@ -366,7 +342,6 @@ tbody tr:hover td {
   margin-bottom: 0.35rem;
 }
 
-/* Multiplier Summary Bar */
 .multiplier-bar {
   background-color: var(--surface-2);
   border: 1px solid var(--border);
@@ -389,7 +364,6 @@ tbody tr:hover td {
   color: var(--secondary);
 }
 
-/* Recipe Two-Column Panels */
 .recipe-layout {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -447,10 +421,8 @@ tbody tr:hover td {
 .instruction-list li {
   margin-bottom: 0.95rem;
   padding-left: 0.25rem;
-  color: var(--text);
 }
 
-/* Material Design Modal Dialog for Custom Multiplier */
 dialog.multiplier-dialog {
   margin: auto;
   padding: 0;
@@ -507,11 +479,6 @@ dialog.multiplier-dialog::backdrop {
   border-radius: 8px;
 }
 
-.dialog-input-group input[type="number"]:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
 .dialog-presets {
   display: flex;
   flex-wrap: wrap;
@@ -523,4 +490,247 @@ dialog.multiplier-dialog::backdrop {
   display: flex;
   justify-content: flex-end;
   gap: 0.65rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  margin-top: 1.25rem;
+  max-width: 560px;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary);
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.search-results-list {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.search-result-card {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-result-card:hover {
+  border-color: var(--primary);
+}
+
+.search-result-card h3 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.search-result-card p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tree-panel {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-top: 2rem;
+}
+
+.tree-panel h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.category-tree,
+.category-tree ul {
+  list-style: none;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.category-tree {
+  padding-left: 0.25rem;
+}
+
+.category-tree ul {
+  border-left: 1px solid var(--border);
+  margin-left: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.category-tree li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 0.75rem;
+  font-size: 0.94rem;
+}
+
+.category-tree ul li::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 1.05rem;
+  width: 0.75rem;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.category-tree a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.category-tree a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.tree-meta {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  margin-left: 0.35rem;
+}
+
+.filter-group {
+  margin: 1rem 0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.author-banner {
+  background-color: var(--surface-1);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.author-banner a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.mod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.mod-chip {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mod-chip.added {
+  background-color: rgba(3, 218, 198, 0.14);
+  color: var(--secondary);
+  border: 1px solid rgba(3, 218, 198, 0.35);
+}
+
+.mod-chip.removed {
+  background-color: rgba(244, 143, 177, 0.14);
+  color: var(--primary);
+  border: 1px solid rgba(244, 143, 177, 0.35);
+}
+
+.ingredient-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.ingredient-check-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: var(--secondary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ingredient-list li.checked {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+@media (max-width: 680px) {
+  .nav-container {
+    padding: 0.5rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 0 1rem 2.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero,
+  .recipe-header,
+  .recipe-panel,
+  .tree-panel {
+    padding: 1.25rem;
+  }
+
+  th, td {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.86rem;
+  }
 }

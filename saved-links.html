@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Links | Kitchen &amp; Meal Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav-container">
+      <a href="index.html" class="site-title">Kitchen &amp; Meal Prep</a>
+      <ul class="nav-tabs">
+        <li class="nav-item"><a href="index.html#breakfast" class="nav-link">Breakfast</a></li>
+        <li class="nav-item">
+          <a href="lunch-potato.html" class="nav-link">Lunch ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="lunch-potato.html">Potato</a></li>
+            <li><a href="lunch-rice.html">Rice</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="dinner.html" class="nav-link">Dinner</a></li>
+        <li class="nav-item"><a href="index.html#dessert" class="nav-link">Dessert</a></li>
+        <li class="nav-item"><a href="index.html#snacks" class="nav-link">Snacks</a></li>
+        <li class="nav-item"><a href="saved-links.html" class="nav-link active">Saved Links</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Saved Links</div>
+    <h1>Saved External Recipes</h1>
+    <p style="color: var(--text-secondary);">Recipes adapted from links you shared, crediting the original author and flagging your Added / Removed edits.</p>
+    <div class="search-box"><span>🔍</span><input type="search" id="links-search" placeholder="Search saved links..." /></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Recipe</th><th>Original Author &amp; Link</th><th>Category</th><th>Your Changes (Added / Removed)</th></tr></thead>
+        <tbody id="saved-links-body"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="recipes-data.js"></script>
+  <script>
+    (function () {
+      const entries = Object.entries(RECIPES).filter(([, r]) => Boolean(r.sourceUrl));
+      const tbody = document.getElementById("saved-links-body");
+      const searchInput = document.getElementById("links-search");
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = entries.filter(([, r]) => [r.title, r.author, r.category, r.protein, r.cuisine, ...(r.added || []), ...(r.removed || [])].filter(Boolean).join(" ").toLowerCase().includes(q));
+        tbody.innerHTML = filtered.length ? "" : '<tr><td colspan="4" style="color: var(--text-secondary);">No saved links yet. Share a recipe link in chat to add it here!</td></tr>';
+        filtered.forEach(([id, r]) => {
+          const mods = [...(r.added || []).map((a) => `<span class="mod-chip added">+ Added: ${a}</span>`), ...(r.removed || []).map((rem) => `<span class="mod-chip removed">− Removed: ${rem}</span>`)].join(" ");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><a href="recipe.html?id=${id}" class="recipe-link">${r.title}</a></td><td>${r.author || "Original Author"}<br /><a href="${r.sourceUrl}" target="_blank" rel="noopener noreferrer" class="recipe-link" style="font-size:0.84rem;">View Original ↗</a></td><td>${[r.category, r.protein, r.cuisine].filter(Boolean).join(" · ")}</td><td><div class="mod-badges">${mods || "Unmodified"}</div></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+      searchInput.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

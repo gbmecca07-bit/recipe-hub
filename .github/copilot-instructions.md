@@ -14,14 +14,15 @@ Every HTML page shares the exact top navigation bar:
 - **Brand:** `Kitchen & Meal Prep` (`index.html`)
 - **Tabs:**
   1. `Breakfast` (`index.html#breakfast`)
-  2. `Lunch ▾` (`index.html#lunch`) → dropdown items: `Potato` (`lunch-potato.html`), `Rice` (`lunch-rice.html`)
-  3. `Dinner` (`index.html#dinner`)
+  2. `Lunch ▾` (`lunch-potato.html`) -> dropdown items: `Potato` (`lunch-potato.html`), `Rice` (`lunch-rice.html`)
+  3. `Dinner` (`dinner.html`)
   4. `Dessert` (`index.html#dessert`)
   5. `Snacks` (`index.html#snacks`)
+  6. `Saved Links` (`saved-links.html`)
 
 ## Recipe & Data Rules
 - **Individual Spices Required:** Never combine multiple spices or seasonings onto a single line item. Always list each spice, herb, and seasoning separately with its own exact numeric `qty` and `unit` in `recipes-data.js`.
 - **Dual-Portion Calorie-Deficit Standard:**
-  - **Potato Base (`?base=potato`):** 5–6 oz potato (Your Portion) / 10–12 oz potato (His Portion).
+  - **Potato Base (`?base=potato`):** 5-6 oz potato (Your Portion) / 10-12 oz potato (His Portion).
   - **Rice Base (`?base=rice`):** 1/2 cup cooked rice (Your Portion) / 1 cup cooked rice (His Portion).
-- **Multiplier Dialog Standard:** `recipe.html` scales from `1×` (5 servings for you + 5 servings for him) via a native `<dialog>` modal (`#multiplier-dialog`) opened by `#open-multiplier-dialog`.
+- **Multiplier Dialog Standard:** `recipe.html` scales from `1x` (5 servings for you + 5 servings for him) via a native `<dialog>` modal (`#multiplier-dialog`) opened by `#open-multiplier-dialog`.
