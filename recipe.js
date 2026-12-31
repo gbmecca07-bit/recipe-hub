@@ -133,6 +133,53 @@
     return unit ? `${fmt(rawQty)} ${unit}` : fmt(rawQty);
   }
 
+  // Recipes where ingredients are cooked/mixed together and cannot be weighed separately per serving.
+  // Live macros are still computed from every individual ingredient's exact quantity.
+  const COMBINED_MIX_RULES = {
+    "chili-cabbage": {
+      label: "chili",
+      yourAmt: "1/2 cup",
+      hisAmt: "1 cup",
+      match: /ground turkey or beef|kidney beans|black beans|diced tomatoes|brown lentils/i
+    },
+    "buffalo-chicken": {
+      label: () => (mode === "extender" ? "buffalo chicken & bean mix" : "buffalo chicken"),
+      yourAmt: () => (mode === "extender" ? "1/2 cup" : "3.5 oz"),
+      hisAmt: () => (mode === "extender" ? "1 cup" : "8 oz"),
+      match: /chicken breast|buffalo hot sauce|cannellini/i
+    },
+    "black-beans-spinach": {
+      label: "bean & spinach mix",
+      yourAmt: "1/2 cup",
+      hisAmt: "1 cup",
+      match: /black beans|fresh spinach|brown lentils/i
+    },
+    "shepherds-pie": {
+      label: "turkey & veggie mix",
+      yourAmt: "3 oz",
+      hisAmt: "7 oz",
+      match: /ground turkey|yellow onions|tomato paste|worcestershire|broth|frozen peas|diced carrots|corn or green beans|green lentils/i
+    },
+    "spicy-tuna-melt": {
+      label: "spicy tuna salad",
+      yourAmt: "1/2 cup",
+      hisAmt: "1 cup",
+      match: /chunk light tuna|greek yogurt|dill pickles|celery/i
+    },
+    "lentil-turkey-sloppy-joe": {
+      label: "sloppy joe mix",
+      yourAmt: "1/2 cup",
+      hisAmt: "1.5 cups",
+      match: /ground turkey|lentils|tomato sauce|bell peppers/i
+    },
+    "cottage-cheese-spinach-artichoke": {
+      label: "spinach & artichoke mix",
+      yourAmt: "1/2 cup",
+      hisAmt: "1 cup",
+      match: /cottage cheese|spinach|artichoke|white beans/i
+    }
+  };
+
   function computeDynamicMacrosAndPortions(items, qtys, mult) {
     const yourServings = 5 * mult;
     const hisServings = 5 * mult;
@@ -145,6 +192,10 @@
 
     const yourParts = [{ amt: isRice ? "0.5 cup" : "5.5–6 oz", label: isRice ? "rice" : "potato" }];
     const hisParts = [{ amt: isRice ? "1 cup" : "11–12 oz", label: isRice ? "rice" : "potato" }];
+
+    const mixRule = COMBINED_MIX_RULES[recipeId] || null;
+    let mixAddedYour = false;
+    let mixAddedHis = false;
 
     items.forEach((item, idx) => {
       const baseQty = typeof qtys[idx] === "number" ? qtys[idx] : (item.qty || 0);
@@ -181,6 +232,22 @@
 
       // Skip seasonings/oils from the portion summary line to keep it readable
       if (role === "seasoning" || role === "fat") return;
+
+      // Collapse ingredients that are mixed together while cooking into one measurable amount
+      if (mixRule && !hisOnly && mixRule.match.test(item.name || "")) {
+        const mixLabel = typeof mixRule.label === "function" ? mixRule.label() : mixRule.label;
+        const mixYourAmt = typeof mixRule.yourAmt === "function" ? mixRule.yourAmt() : mixRule.yourAmt;
+        const mixHisAmt = typeof mixRule.hisAmt === "function" ? mixRule.hisAmt() : mixRule.hisAmt;
+        if (!mixAddedYour && yQty > 0) {
+          yourParts.push({ amt: mixYourAmt, label: mixLabel });
+          mixAddedYour = true;
+        }
+        if (!mixAddedHis && hQty > 0) {
+          hisParts.push({ amt: mixHisAmt, label: mixLabel });
+          mixAddedHis = true;
+        }
+        return;
+      }
 
       const label = cleanShortName(item.name);
       if (yQty > 0) {
