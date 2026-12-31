@@ -2,20 +2,26 @@ const RECIPES = {
   "chili-cabbage": {
     category: "lunch",
     title: 'Chili & Cabbage "Loaded"',
-    summary: "Hearty lean beef or turkey chili paired with crisp shredded cabbage, reduced-fat Mexican cheese, and cool Greek yogurt.",
-    yourToppingText: "1/2 cup chili + 1 cup shredded cabbage + 2 tbsp cheese + 2 tbsp Greek yogurt",
+    summary: "Hearty lean beef or turkey chili with kidney beans, black beans, and fire-roasted diced tomatoes, paired with crisp shredded cabbage, reduced-fat Mexican cheese, and cool Greek yogurt.",
+    yourToppingText: "1/2 cup chili + 1 cup shredded cabbage + 2 tbsp reduced-fat Mexican cheese + 2 tbsp plain Greek yogurt",
     yourPotatoMacros: "~370–400 kcal, ~30g protein",
     yourRiceMacros: "~345–375 kcal, ~29g protein",
-    hisToppingText: "1 cup chili + 6 oz diced chicken/beef + 1 cup cabbage + 1/4 cup cheese + 1/4 cup Greek yogurt",
+    hisToppingText: "1 cup chili + 6 oz diced chicken/beef + 1 cup shredded cabbage + 1/4 cup reduced-fat Mexican cheese + 1/4 cup plain Greek yogurt",
     hisPotatoMacros: "~1,005 kcal, ~75g protein",
     hisRiceMacros: "~950 kcal, ~73g protein",
     baseYourProteinG: 30,
     baseHisProteinG: 75,
-    extenderSummary: "Budget 50/50 extender: swaps half of the extra meat boost for cooked brown lentils and extra shredded cabbage.",
-    extenderNote: "Extender adds +1.5 cups cooked lentils & +2.5 cups cabbage to stretch protein at lower cost.",
+    extenderSummary: "Budget 50/50 extender: swaps half of the ground meat and extra chicken boost for cooked brown lentils and extra shredded cabbage.",
+    extenderNote: "Extender adds 3 cups cooked lentils & extra cabbage alongside the beans and tomatoes.",
     ingredients: [
       { qty: 2, unit: "lbs", name: "93/7 lean ground turkey or beef", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
       { qty: 30, unit: "oz", name: "boneless skinless chicken breast (for His 6 oz boost)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 2, unit: "cans (15 oz)", name: "dark red kidney beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
+      { qty: 1, unit: "can (15 oz)", name: "black beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
+      { qty: 1, unit: "can (14.5 oz)", name: "fire-roasted diced tomatoes (with juices)", kcalPerUnit: 90, proteinPerUnit: 3, role: "veg" },
+      { qty: 10, unit: "cups", name: "shredded green cabbage (1 cup per bowl)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 1.875, unit: "cups", name: "reduced-fat Mexican blend shredded cheese", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
+      { qty: 1.875, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
       { qty: 1.5, unit: "tbsp", name: "chili powder", kcalPerUnit: 12, proteinPerUnit: 0.6, role: "seasoning" },
       { qty: 2, unit: "tsp", name: "ground cumin", kcalPerUnit: 5, proteinPerUnit: 0.3, role: "seasoning" },
       { qty: 1.5, unit: "tsp", name: "garlic powder", kcalPerUnit: 5, proteinPerUnit: 0.2, role: "seasoning" },
@@ -25,13 +31,19 @@ const RECIPES = {
     ],
     extenderIngredients: [
       { qty: 1, unit: "lb", name: "93/7 lean ground turkey or beef", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
-      { qty: 3, unit: "cups", name: "cooked brown lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
       { qty: 15, unit: "oz", name: "boneless skinless chicken breast (for His boost)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
-      { qty: 12.5, unit: "cups", name: "shredded green cabbage (extender volume)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" }
+      { qty: 3, unit: "cups", name: "cooked brown lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 2, unit: "cans (15 oz)", name: "dark red kidney beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
+      { qty: 1, unit: "can (15 oz)", name: "black beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
+      { qty: 1, unit: "can (14.5 oz)", name: "fire-roasted diced tomatoes (with juices)", kcalPerUnit: 90, proteinPerUnit: 3, role: "veg" },
+      { qty: 12.5, unit: "cups", name: "shredded green cabbage (extender volume)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 1.875, unit: "cups", name: "reduced-fat Mexican blend shredded cheese", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
+      { qty: 1.875, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
     ],
     instructions: [
-      "Brown ground meat with spices, drain excess fat, stir in tomatoes and beans, and simmer 20–25 minutes.",
-      "Portion into 10 containers and keep cheese and Greek yogurt separate until reheating."
+      "Brown ground meat with chili powder, cumin, garlic powder, smoked paprika, salt, and pepper; drain excess fat.",
+      "Stir in kidney beans, black beans, and fire-roasted diced tomatoes (plus cooked lentils in Extender mode) and simmer 20–25 minutes.",
+      "Portion into 10 containers over your potato or rice base; keep shredded cabbage, cheese, and Greek yogurt separate until serving."
     ]
   },
   "buffalo-chicken": {
@@ -87,7 +99,9 @@ const RECIPES = {
       { qty: 30, unit: "oz", name: "cooked diced chicken breast (for His Portions)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
       { qty: 2.5, unit: "cups", name: "salsa", kcalPerUnit: 70, proteinPerUnit: 2, role: "sauce" },
       { qty: 2, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
-      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheese (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheese (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
+      { qty: 2, unit: "tsp", name: "ground cumin", kcalPerUnit: 5, proteinPerUnit: 0.3, role: "seasoning" },
+      { qty: 3, unit: "tbsp", name: "fresh lime juice", kcalPerUnit: 4, proteinPerUnit: 0.1, role: "seasoning" }
     ],
     extenderIngredients: [
       { qty: 9, unit: "cups", name: "black beans, rinsed (extender)", kcalPerUnit: 227, proteinPerUnit: 15, role: "extender" },
@@ -218,7 +232,9 @@ const RECIPES = {
       { qty: 7.5, unit: "cups", name: "sliced bell peppers", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "veg" },
       { qty: 5, unit: "cups", name: "sliced onions", kcalPerUnit: 64, proteinPerUnit: 1.8, role: "veg" },
       { qty: 3, unit: "cups", name: "pico de gallo", kcalPerUnit: 36, proteinPerUnit: 1, role: "sauce" },
-      { qty: 2.25, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
+      { qty: 2.25, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
+      { qty: 0.5, unit: "cup", name: "orange or lime juice (citrus braise)", kcalPerUnit: 45, proteinPerUnit: 0.5, role: "sauce" },
+      { qty: 2, unit: "tbsp", name: "fajita seasoning (cumin, garlic, chili powder, paprika)", kcalPerUnit: 12, proteinPerUnit: 0.5, role: "seasoning" }
     ],
     extenderIngredients: [
       { qty: 3.5, unit: "lbs", name: "lean pork loin, shredded", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
@@ -281,7 +297,8 @@ const RECIPES = {
       { qty: 5.75, unit: "lbs", name: "chicken breast/thigh mix", kcalPerUnit: 748, proteinPerUnit: 132, role: "protein" },
       { qty: 0.75, unit: "cup", name: "soy sauce", kcalPerUnit: 100, proteinPerUnit: 10, role: "sauce" },
       { qty: 0.5, unit: "cup", name: "cane or white vinegar", kcalPerUnit: 20, proteinPerUnit: 0, role: "sauce" },
-      { qty: 12.5, unit: "cups", name: "shredded cabbage, sautéed with garlic", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 12.5, unit: "cups", name: "shredded cabbage", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 10, unit: "cloves", name: "garlic, minced (divided for adobo & cabbage)", kcalPerUnit: 4.5, proteinPerUnit: 0.2, role: "seasoning" },
       { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     extenderIngredients: [
@@ -343,7 +360,8 @@ const RECIPES = {
       { qty: 7.5, unit: "cups", name: "low-fat cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
       { qty: 20, unit: "large", name: "hard-boiled eggs", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" },
       { qty: 1.25, unit: "cups", name: "center-cut bacon bits", kcalPerUnit: 280, proteinPerUnit: 28, role: "protein" },
-      { qty: 1.25, unit: "cups", name: "shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+      { qty: 1.25, unit: "cups", name: "shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
+      { qty: 1, unit: "cup", name: "sliced green onions (scallions)", kcalPerUnit: 32, proteinPerUnit: 1.8, role: "veg" }
     ],
     extenderIngredients: [
       { qty: 9, unit: "cups", name: "low-fat cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
@@ -376,7 +394,9 @@ const RECIPES = {
       { qty: 3, unit: "tbsp", name: "rice vinegar (for pork)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
       { qty: 3.5, unit: "tbsp", name: "rice vinegar (for slaw)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
       { qty: 12.5, unit: "cups", name: "coleslaw mix (~2–3 14–16 oz bags)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" },
-      { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)", kcalPerUnit: 72, proteinPerUnit: 6.3, role: "protein" }
+      { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)", kcalPerUnit: 72, proteinPerUnit: 6.3, role: "protein" },
+      { qty: 1.5, unit: "tbsp", name: "toasted sesame oil (for slaw)", kcalPerUnit: 120, proteinPerUnit: 0, role: "fat" },
+      { qty: 2, unit: "tbsp", name: "sesame seeds (for slaw)", kcalPerUnit: 52, proteinPerUnit: 1.6, role: "seasoning" }
     ],
     extenderIngredients: [
       { qty: 3, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
@@ -406,7 +426,8 @@ const RECIPES = {
       { qty: 3, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
       { qty: 5, unit: "cups", name: "cooked brown/green lentils", kcalPerUnit: 230, proteinPerUnit: 18, role: "protein" },
       { qty: 3, unit: "cups", name: "tomato sauce + Worcestershire + mustard", kcalPerUnit: 90, proteinPerUnit: 3, role: "sauce" },
-      { qty: 2, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
+      { qty: 2, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
+      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
     ],
     extenderIngredients: [
       { qty: 2, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
