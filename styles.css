@@ -455,3 +455,30 @@ dialog.multiplier-dialog::backdrop { background-color: rgba(0, 0, 0, 0.72); back
   font-size: 0.84rem;
   margin-left: 0.35rem;
 }
+
+.portion-list {
+  list-style: none;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0;
+}
+.portion-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.91rem;
+  line-height: 1.4;
+}
+.portion-list li:last-child {
+  border-bottom: none;
+}
+.portion-amt {
+  font-weight: 700;
+  color: var(--secondary);
+  min-width: 96px;
+  flex-shrink: 0;
+}
+.portion-label {
+  color: var(--text);
+}

@@ -143,8 +143,8 @@
     let yourProteinG = 4;
     let hisProteinG = 8;
 
-    const yourParts = [isRice ? "0.5 cup rice" : "5.5–6 oz potato"];
-    const hisParts = [isRice ? "1 cup rice" : "11–12 oz potato"];
+    const yourParts = [{ amt: isRice ? "0.5 cup" : "5.5–6 oz", label: isRice ? "rice" : "potato" }];
+    const hisParts = [{ amt: isRice ? "1 cup" : "11–12 oz", label: isRice ? "rice" : "potato" }];
 
     items.forEach((item, idx) => {
       const baseQty = typeof qtys[idx] === "number" ? qtys[idx] : (item.qty || 0);
@@ -184,10 +184,10 @@
 
       const label = cleanShortName(item.name);
       if (yQty > 0) {
-        yourParts.push(`${formatPerServingAmount(yQty, item.unit)} ${label}`);
+        yourParts.push({ amt: formatPerServingAmount(yQty, item.unit), label });
       }
       if (hQty > 0) {
-        hisParts.push(`${formatPerServingAmount(hQty, item.unit)} ${label}`);
+        hisParts.push({ amt: formatPerServingAmount(hQty, item.unit), label });
       }
     });
 
@@ -196,8 +196,8 @@
       yourProtein: Math.round(yourProteinG),
       hisKcal: Math.round(hisKcal),
       hisProtein: Math.round(hisProteinG),
-      yourText: yourParts.join(" + "),
-      hisText: hisParts.join(" + ")
+      yourParts,
+      hisParts
     };
   }
 
@@ -211,11 +211,19 @@
       noteEl.textContent = mode === "extender" ? (recipe.extenderNote || "") : (recipe.extenderSummary || "");
     }
 
+    function renderPortionList(elId, parts) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = `<ul class="portion-list">${parts
+        .map((p) => `<li><span class="portion-amt">${p.amt}</span><span class="portion-label">${p.label}</span></li>`)
+        .join("")}</ul>`;
+    }
+
     if (isLunch) {
       const m = computeDynamicMacrosAndPortions(activeItems, editedQtys, currentMultiplier);
-      document.getElementById("your-portion-text").textContent = m.yourText;
+      renderPortionList("your-portion-text", m.yourParts);
       document.getElementById("your-portion-macros").textContent = `~${m.yourKcal} kcal, ~${m.yourProtein}g protein (live)`;
-      document.getElementById("his-portion-text").textContent = m.hisText;
+      renderPortionList("his-portion-text", m.hisParts);
       document.getElementById("his-portion-macros").textContent = `~${m.hisKcal} kcal, ~${m.hisProtein}g protein (live)`;
     } else {
       document.getElementById("your-portion-text").textContent = recipe.yourPortion || "";
