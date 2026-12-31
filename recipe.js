@@ -14,24 +14,29 @@
     if (summaryEl) {
       summaryEl.innerHTML = `No entry for <code>${recipeId}</code> exists in <code>recipes-data.js</code>. <a href="lunch-potato.html" class="recipe-link">Back to Potato Lunch</a> or <a href="lunch-rice.html" class="recipe-link">Back to Rice Lunch</a>.`;
     }
-    const switchPotato = document.getElementById("switch-potato");
-    const switchRice = document.getElementById("switch-rice");
-    if (switchPotato) switchPotato.style.display = "none";
-    if (switchRice) switchRice.style.display = "none";
     return;
   }
 
   let currentMultiplier = 1;
+  let mode = params.get("mode") === "extender" ? "extender" : "standard";
   const isRice = baseType === "rice";
   const isLunch = !recipe.category || recipe.category === "lunch";
+
+  const baseSource = (mode === "extender" && recipe.extenderIngredients && recipe.extenderIngredients.length)
+    ? recipe.extenderIngredients
+    : (recipe.ingredients || []);
+
+  // Editable quantities per ingredient index
+  let editedQtys = baseSource.map((i) => (typeof i.qty === "number" ? i.qty : 0));
+  const baselineProteinQty = editedQtys[0] || 1;
 
   document.getElementById("crumb-parent").textContent = isLunch ? (isRice ? "Lunch: Rice" : "Lunch: Potato") : (recipe.category || "Recipes");
   document.getElementById("crumb-parent").href = isLunch ? (isRice ? "lunch-rice.html" : "lunch-potato.html") : (recipe.category === "sides" ? "sides.html" : "dinner.html");
 
   const switchPotato = document.getElementById("switch-potato");
   const switchRice = document.getElementById("switch-rice");
-  switchPotato.href = `recipe.html?id=${recipeId}&base=potato`;
-  switchRice.href = `recipe.html?id=${recipeId}&base=rice`;
+  switchPotato.href = `recipe.html?id=${recipeId}&base=potato&mode=${mode}`;
+  switchRice.href = `recipe.html?id=${recipeId}&base=rice&mode=${mode}`;
   if (!isLunch) {
     switchPotato.style.display = "none";
     switchRice.style.display = "none";
@@ -41,32 +46,40 @@
     switchPotato.classList.add("primary");
   }
 
-  const displayTitle = isLunch && isRice ? `${recipe.title} (Rice Bowl)` : recipe.title;
+  // Inject Standard vs Extender toggle bar if lunch has extenderIngredients
+  const multiplierBar = document.querySelector(".multiplier-bar");
+  let modeBanner = document.getElementById("extender-mode-bar");
+  if (isLunch && recipe.extenderIngredients && !modeBanner && multiplierBar) {
+    modeBanner = document.createElement("div");
+    modeBanner.id = "extender-mode-bar";
+    modeBanner.className = "base-switcher";
+    modeBanner.style.marginBottom = "0.75rem";
+    modeBanner.innerHTML = `
+      <button type="button" id="btn-mode-standard" class="pill-btn ${mode === "standard" ? "primary" : ""}">Standard Batch</button>
+      <button type="button" id="btn-mode-extender" class="pill-btn ${mode === "extender" ? "primary" : ""}">Budget Extender (50/50)</button>
+      <span id="extender-note-text" class="tree-meta" style="align-self:center;"></span>
+    `;
+    multiplierBar.parentNode.insertBefore(modeBanner, multiplierBar);
+
+    const setMode = (nextMode) => {
+      mode = nextMode;
+      const nextList = (mode === "extender" && recipe.extenderIngredients) ? recipe.extenderIngredients : (recipe.ingredients || []);
+      editedQtys = nextList.map((i) => (typeof i.qty === "number" ? i.qty : 0));
+      document.getElementById("btn-mode-standard").classList.toggle("primary", mode === "standard");
+      document.getElementById("btn-mode-extender").classList.toggle("primary", mode === "extender");
+      switchPotato.href = `recipe.html?id=${recipeId}&base=potato&mode=${mode}`;
+      switchRice.href = `recipe.html?id=${recipeId}&base=rice&mode=${mode}`;
+      renderAll();
+    };
+    document.getElementById("btn-mode-standard").addEventListener("click", () => setMode("standard"));
+    document.getElementById("btn-mode-extender").addEventListener("click", () => setMode("extender"));
+  }
+
+  const displayTitle = (isLunch && isRice ? `${recipe.title} (Rice Bowl)` : recipe.title) + (mode === "extender" ? " · Extender" : "");
   document.title = `${displayTitle} | Kitchen & Meal Prep`;
   document.getElementById("crumb-title").textContent = displayTitle;
   document.getElementById("recipe-title").textContent = displayTitle;
-  const summaryEl = document.getElementById("recipe-summary");
-  summaryEl.textContent = recipe.summary;
-
-  if (recipe.sourceUrl || recipe.author) {
-    const banner = document.createElement("div");
-    banner.className = "author-banner";
-    const mods = [
-      ...(recipe.added || []).map((a) => `<span class="mod-chip added">+ Added: ${a}</span>`),
-      ...(recipe.removed || []).map((rem) => `<span class="mod-chip removed">− Removed: ${rem}</span>`)
-    ].join("");
-    banner.innerHTML = `Original recipe by <strong>${recipe.author || "Original Author"}</strong>${recipe.sourceUrl ? ` · <a href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer">View original source ↗</a>` : ""}${mods ? `<div class="mod-badges">${mods}</div>` : ""}`;
-    summaryEl.insertAdjacentElement("afterend", banner);
-  }
-
-  document.getElementById("your-portion-text").textContent = recipe.yourToppingText
-    ? `${recipe.yourToppingText} + ${isRice ? "1/2 cup cooked rice" : "5–6 oz potato"}`
-    : (recipe.yourPortion || "");
-  document.getElementById("your-portion-macros").textContent = (isRice ? recipe.yourRiceMacros : recipe.yourPotatoMacros) || recipe.yourMacros || "";
-  document.getElementById("his-portion-text").textContent = recipe.hisToppingText
-    ? `${recipe.hisToppingText} + ${isRice ? "1 cup cooked rice" : "10–12 oz potato"}`
-    : (recipe.hisPortion || "");
-  document.getElementById("his-portion-macros").textContent = (isRice ? recipe.hisRiceMacros : recipe.hisPotatoMacros) || recipe.hisMacros || "";
+  document.getElementById("recipe-summary").textContent = recipe.summary;
 
   const ingredientListEl = document.getElementById("ingredient-list");
   const instructionListEl = document.getElementById("instruction-list");
@@ -77,37 +90,108 @@
   const dialogInput = document.getElementById("dialog-multiplier-input");
   const cancelBtn = document.getElementById("cancel-multiplier-dialog");
 
-  const storageKey = `recipe-checks-${recipeId}-${baseType}`;
-  const savedChecks = JSON.parse(localStorage.getItem(storageKey) || "{}");
-
   function fmt(val) {
     return Number.isInteger(val) ? String(val) : String(Math.round(val * 100) / 100);
   }
 
-  function renderIngredients(multiplier) {
+  function computeDynamicMacros(items, qtys, mult) {
+    let totalKcal = 0;
+    let totalProtein = 0;
+    items.forEach((item, idx) => {
+      const q = (qtys[idx] ?? item.qty ?? 0) * mult;
+      totalKcal += q * (item.kcalPerUnit || 0);
+      totalProtein += q * (item.proteinPerUnit || 0);
+    });
+    // Base carb calories (potato vs rice)
+    const baseCarbKcalYour = isRice ? 105 : 130;
+    const baseCarbKcalHis = isRice ? 210 : 260;
+    const totalBatchServings = 10 * mult;
+    const perBowlKcal = totalKcal / Math.max(totalBatchServings, 1);
+    const perBowlProtein = totalProtein / Math.max(totalBatchServings, 1);
+
+    // Split slightly higher protein/kcal to his portion (~1.55x ratio)
+    const yourKcal = Math.round(perBowlKcal * 0.72 + baseCarbKcalYour);
+    const hisKcal = Math.round(perBowlKcal * 1.28 + baseCarbKcalHis);
+    const yourProtein = Math.round(perBowlProtein * 0.72 + 4);
+    const hisProtein = Math.round(perBowlProtein * 1.28 + 8);
+    return { yourKcal, yourProtein, hisKcal, hisProtein };
+  }
+
+  function renderAll() {
+    const activeItems = (mode === "extender" && recipe.extenderIngredients) ? recipe.extenderIngredients : (recipe.ingredients || []);
+    if (editedQtys.length !== activeItems.length) {
+      editedQtys = activeItems.map((i) => (typeof i.qty === "number" ? i.qty : 0));
+    }
+    const noteEl = document.getElementById("extender-note-text");
+    if (noteEl) {
+      noteEl.textContent = mode === "extender" ? (recipe.extenderNote || "") : (recipe.extenderSummary || "");
+    }
+
+    // Dynamic ratio from edited primary protein vs original
+    const origFirst = activeItems[0] && typeof activeItems[0].qty === "number" && activeItems[0].qty > 0 ? activeItems[0].qty : 1;
+    const editedFirst = editedQtys[0] ?? origFirst;
+    const proteinRatio = editedFirst / origFirst;
+
+    const yourBaseOz = isLunch ? (isRice ? 0.5 : 5.5) : 1;
+    const hisBaseOz = isLunch ? (isRice ? 1.0 : 11.0) : 2;
+    const yourMeatOz = Math.round(3.5 * proteinRatio * 10) / 10;
+    const hisMeatOz = Math.round(7.5 * proteinRatio * 10) / 10;
+
+    const macros = computeDynamicMacros(activeItems, editedQtys, currentMultiplier);
+    document.getElementById("your-portion-text").textContent = isLunch
+      ? `${yourMeatOz} oz protein/extender mix + ${isRice ? `${fmt(yourBaseOz)} cup rice` : `${fmt(yourBaseOz)}–6 oz potato`}`
+      : (recipe.yourPortion || "");
+    document.getElementById("your-portion-macros").textContent = activeItems.length && activeItems[0].kcalPerUnit
+      ? `~${macros.yourKcal} kcal, ~${macros.yourProtein}g protein (live)`
+      : (recipe.yourMacros || "");
+
+    document.getElementById("his-portion-text").textContent = isLunch
+      ? `${hisMeatOz} oz protein/extender mix + ${isRice ? `${fmt(hisBaseOz)} cup rice` : `${fmt(hisBaseOz)}–12 oz potato`}`
+      : (recipe.hisPortion || "");
+    document.getElementById("his-portion-macros").textContent = activeItems.length && activeItems[0].kcalPerUnit
+      ? `~${macros.hisKcal} kcal, ~${macros.hisProtein}g protein (live)`
+      : (recipe.hisMacros || "");
+
     ingredientListEl.innerHTML = "";
     const baseItems = !isLunch ? [] : isRice
-      ? [{ qty: 2.5, unit: "cups cooked", name: "rice (1/2 cup each for Your 5 Portions)" }, { qty: 5, unit: "cups cooked", name: "rice (1 cup each for His 5 Portions)" }]
-      : [{ qty: 5, unit: "small/med (5–6 oz)", name: "potatoes (for Your Portions)" }, { qty: 5, unit: "large (10–12 oz)", name: "potatoes (for His Portions)" }];
+      ? [
+          { qty: 2.5, unit: "cups cooked", name: "rice (for Your 5 Portions)", editable: false },
+          { qty: 5, unit: "cups cooked", name: "rice (for His 5 Portions)", editable: false }
+        ]
+      : [
+          { qty: 5, unit: "small/med (5–6 oz)", name: "potatoes (for Your Portions)", editable: false },
+          { qty: 5, unit: "large (10–12 oz)", name: "potatoes (for His Portions)", editable: false }
+        ];
 
-    [...baseItems, ...(recipe.ingredients || [])].forEach((item, idx) => {
+    baseItems.forEach((item) => {
       const li = document.createElement("li");
-      const checked = Boolean(savedChecks[idx]);
-      if (checked) li.classList.add("checked");
-      const qty = typeof item.qty === "number" ? fmt(item.qty * multiplier) : "—";
+      li.innerHTML = `<span class="qty-highlight">${fmt(item.qty * currentMultiplier)}</span><span><strong>${item.unit}</strong> ${item.name}</span>`;
+      ingredientListEl.appendChild(li);
+    });
+
+    activeItems.forEach((item, idx) => {
+      const li = document.createElement("li");
+      const currentVal = (editedQtys[idx] ?? item.qty ?? 0) * currentMultiplier;
       const unit = item.unit ? `<strong>${item.unit}</strong> ` : "";
-      li.innerHTML = `<label class="ingredient-check-label"><input type="checkbox" ${checked ? "checked" : ""} /><span class="qty-highlight">${qty}</span><span>${unit}${item.name}</span></label>`;
-      li.querySelector("input").addEventListener("change", (e) => {
-        savedChecks[idx] = e.target.checked;
-        li.classList.toggle("checked", e.target.checked);
-        localStorage.setItem(storageKey, JSON.stringify(savedChecks));
+      li.innerHTML = `
+        <input type="number" step="any" min="0" class="qty-edit-input" data-idx="${idx}" value="${fmt(currentVal)}" style="width:74px;padding:0.25rem 0.4rem;border-radius:6px;border:1px solid var(--border);background:var(--surface-1);color:var(--secondary);font-weight:700;" />
+        <span>${unit}${item.name}</span>
+      `;
+      li.querySelector("input").addEventListener("input", (e) => {
+        const parsed = parseFloat(e.target.value);
+        if (!isNaN(parsed) && parsed >= 0) {
+          editedQtys[idx] = parsed / currentMultiplier;
+          renderAll();
+        }
       });
       ingredientListEl.appendChild(li);
     });
-    servingsReadout.innerHTML = `Batch: <strong>${fmt(multiplier)}×</strong> — <strong>${fmt(5 * multiplier)} servings for you</strong> + <strong>${fmt(5 * multiplier)} servings for him</strong>`;
-    openBtn.textContent = `Edit Multiplier (${fmt(multiplier)}×)`;
+
+    servingsReadout.innerHTML = `Batch: <strong>${fmt(currentMultiplier)}×</strong> (${mode === "extender" ? "Extender" : "Standard"}) — <strong>${fmt(5 * currentMultiplier)} servings for you</strong> + <strong>${fmt(5 * currentMultiplier)} servings for him</strong>`;
+    openBtn.textContent = `Edit Multiplier (${fmt(currentMultiplier)}×)`;
   }
 
+  instructionListEl.innerHTML = "";
   const steps = isLunch
     ? [isRice ? "Cook 2.5 cups dry rice (yields ~7.5 cups cooked); divide 1/2 cup (yours) and 1 cup (his)." : "Bake 5 smaller (5–6 oz) and 5 larger (10–12 oz) potatoes at 400°F until fork-tender.", ...(recipe.instructions || [])]
     : (recipe.instructions || []);
@@ -117,7 +201,7 @@
     instructionListEl.appendChild(li);
   });
 
-  renderIngredients(currentMultiplier);
+  renderAll();
 
   openBtn.addEventListener("click", () => {
     dialogInput.value = currentMultiplier;
@@ -131,7 +215,7 @@
     const val = parseFloat(dialogInput.value);
     if (!isNaN(val) && val > 0) {
       currentMultiplier = val;
-      renderIngredients(currentMultiplier);
+      renderAll();
       dialog.close();
     }
   });

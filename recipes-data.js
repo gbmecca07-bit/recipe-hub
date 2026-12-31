@@ -9,15 +9,25 @@ const RECIPES = {
     hisToppingText: "1 cup chili + 6 oz diced chicken/beef + 1 cup cabbage + 1/4 cup cheese + 1/4 cup Greek yogurt",
     hisPotatoMacros: "~1,005 kcal, ~75g protein",
     hisRiceMacros: "~950 kcal, ~73g protein",
+    baseYourProteinG: 30,
+    baseHisProteinG: 75,
+    extenderSummary: "Budget 50/50 extender: swaps half of the extra meat boost for cooked brown lentils and extra shredded cabbage.",
+    extenderNote: "Extender adds +1.5 cups cooked lentils & +2.5 cups cabbage to stretch protein at lower cost.",
     ingredients: [
-      { qty: 2, unit: "lbs", name: "93/7 lean ground turkey or beef" },
-      { qty: 30, unit: "oz", name: "boneless skinless chicken breast or lean beef (for His 6 oz boost)" },
-      { qty: 1.5, unit: "tbsp", name: "chili powder" },
-      { qty: 2, unit: "tsp", name: "ground cumin" },
-      { qty: 1.5, unit: "tsp", name: "garlic powder" },
-      { qty: 1, unit: "tsp", name: "smoked paprika" },
-      { qty: 1, unit: "tsp", name: "kosher salt" },
-      { qty: 0.5, unit: "tsp", name: "black pepper" }
+      { qty: 2, unit: "lbs", name: "93/7 lean ground turkey or beef", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 30, unit: "oz", name: "boneless skinless chicken breast (for His 6 oz boost)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 1.5, unit: "tbsp", name: "chili powder", kcalPerUnit: 12, proteinPerUnit: 0.6, role: "seasoning" },
+      { qty: 2, unit: "tsp", name: "ground cumin", kcalPerUnit: 5, proteinPerUnit: 0.3, role: "seasoning" },
+      { qty: 1.5, unit: "tsp", name: "garlic powder", kcalPerUnit: 5, proteinPerUnit: 0.2, role: "seasoning" },
+      { qty: 1, unit: "tsp", name: "smoked paprika", kcalPerUnit: 4, proteinPerUnit: 0.2, role: "seasoning" },
+      { qty: 1, unit: "tsp", name: "kosher salt", kcalPerUnit: 0, proteinPerUnit: 0, role: "seasoning" },
+      { qty: 0.5, unit: "tsp", name: "black pepper", kcalPerUnit: 2, proteinPerUnit: 0.1, role: "seasoning" }
+    ],
+    extenderIngredients: [
+      { qty: 1, unit: "lb", name: "93/7 lean ground turkey or beef", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 3, unit: "cups", name: "cooked brown lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 15, unit: "oz", name: "boneless skinless chicken breast (for His boost)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 12.5, unit: "cups", name: "shredded green cabbage (extender volume)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" }
     ],
     instructions: [
       "Brown ground meat with spices, drain excess fat, stir in tomatoes and beans, and simmer 20–25 minutes.",
@@ -34,12 +44,23 @@ const RECIPES = {
     hisToppingText: "8 oz buffalo chicken + 1.5 cups broccoli + 1/3 cup ranch + 1/4 cup cheese",
     hisPotatoMacros: "~865 kcal, ~80g protein",
     hisRiceMacros: "~810 kcal, ~78g protein",
+    baseYourProteinG: 35,
+    baseHisProteinG: 80,
+    extenderSummary: "Budget extender: pairs shredded chicken with white/cannellini beans and extra broccoli crowns.",
+    extenderNote: "Extender replaces ~25% of chicken weight with rinsed white beans for lower cost per bowl.",
     ingredients: [
-      { qty: 5.75, unit: "lbs", name: "boneless skinless chicken breast" },
-      { qty: 12.5, unit: "cups (~4–5 lbs crowns or 4–5 12-oz bags)", name: "broccoli florets" },
-      { qty: 0.75, unit: "cup", name: "buffalo hot sauce" },
-      { qty: 2.5, unit: "cups", name: "Greek yogurt ranch dressing" },
-      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheddar (for His Portions)" }
+      { qty: 5.75, unit: "lbs", name: "boneless skinless chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 12.5, unit: "cups", name: "broccoli florets (~4–5 lbs crowns)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" },
+      { qty: 0.75, unit: "cup", name: "buffalo hot sauce", kcalPerUnit: 45, proteinPerUnit: 0, role: "sauce" },
+      { qty: 2.5, unit: "cups", name: "Greek yogurt ranch dressing", kcalPerUnit: 140, proteinPerUnit: 10, role: "sauce" },
+      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 4.25, unit: "lbs", name: "boneless skinless chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 4, unit: "cups", name: "rinsed cannellini or great northern beans (extender)", kcalPerUnit: 220, proteinPerUnit: 15, role: "extender" },
+      { qty: 15, unit: "cups", name: "broccoli florets (extender volume)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" },
+      { qty: 0.75, unit: "cup", name: "buffalo hot sauce", kcalPerUnit: 45, proteinPerUnit: 0, role: "sauce" },
+      { qty: 2.5, unit: "cups", name: "Greek yogurt ranch dressing", kcalPerUnit: 140, proteinPerUnit: 10, role: "sauce" }
     ],
     instructions: [
       "Cook and shred chicken breast, then toss with buffalo hot sauce.",
@@ -56,13 +77,23 @@ const RECIPES = {
     hisToppingText: "1 cup bean & spinach mix + 6 oz chicken + 1/4 cup salsa + 1/4 cup Greek yogurt + 1/4 cup cheese",
     hisPotatoMacros: "~750–800 kcal, ~55g protein",
     hisRiceMacros: "~700–750 kcal, ~53g protein",
+    baseYourProteinG: 18,
+    baseHisProteinG: 55,
+    extenderSummary: "Budget extender: increases black beans slightly and adds cooked brown rice/lentils to cut per-serving cost.",
+    extenderNote: "Extender adds 2 cups cooked lentils to boost fiber and lower meat reliance.",
     ingredients: [
-      { qty: 7.5, unit: "cups (~5 15-oz cans black beans, drained/rinsed)", name: "black beans, rinsed" },
-      { qty: 10, unit: "cups", name: "fresh spinach" },
-      { qty: 30, unit: "oz", name: "cooked diced chicken breast (for His Portions)" },
-      { qty: 2.5, unit: "cups", name: "salsa" },
-      { qty: 2, unit: "cups", name: "plain nonfat Greek yogurt" },
-      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheese (for His Portions)" }
+      { qty: 7.5, unit: "cups", name: "black beans, rinsed (~5 15-oz cans)", kcalPerUnit: 227, proteinPerUnit: 15, role: "protein" },
+      { qty: 10, unit: "cups", name: "fresh spinach", kcalPerUnit: 7, proteinPerUnit: 0.9, role: "veg" },
+      { qty: 30, unit: "oz", name: "cooked diced chicken breast (for His Portions)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 2.5, unit: "cups", name: "salsa", kcalPerUnit: 70, proteinPerUnit: 2, role: "sauce" },
+      { qty: 2, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
+      { qty: 1.25, unit: "cups", name: "reduced-fat shredded cheese (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 9, unit: "cups", name: "black beans, rinsed (extender)", kcalPerUnit: 227, proteinPerUnit: 15, role: "extender" },
+      { qty: 2, unit: "cups", name: "cooked brown lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 18, unit: "oz", name: "cooked diced chicken breast (for His Portions)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 10, unit: "cups", name: "fresh spinach", kcalPerUnit: 7, proteinPerUnit: 0.9, role: "veg" }
     ],
     instructions: [
       "Warm black beans with cumin, garlic, and lime juice; fold in spinach until wilted.",
@@ -79,13 +110,25 @@ const RECIPES = {
     hisToppingText: "7 oz turkey mix + 2 tbsp light gravy/cheddar",
     hisPotatoMacros: "~720–780 kcal, ~55g protein",
     hisRiceMacros: "~670–730 kcal, ~53g protein",
+    baseYourProteinG: 30,
+    baseHisProteinG: 55,
+    extenderSummary: "Budget extender: 50/50 ground turkey + green lentils with extra frozen peas and carrots.",
+    extenderNote: "Extender cuts turkey from 5 lbs to 2.5 lbs and adds 3 cups cooked lentils.",
     ingredients: [
-      { qty: 5, unit: "lbs", name: "93/7 lean ground turkey" },
-      { qty: 2, unit: "medium", name: "yellow onions, diced" },
-      { qty: 3, unit: "tbsp", name: "tomato paste" },
-      { qty: 2, unit: "tbsp", name: "Worcestershire sauce" },
-      { qty: 2, unit: "cups", name: "low-sodium beef or chicken broth" },
-      { qty: 5, unit: "cups (~2 16-oz bags mixed veggies)", name: "peas, carrots, and corn/green beans" }
+      { qty: 5, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 2, unit: "medium", name: "yellow onions, diced", kcalPerUnit: 44, proteinPerUnit: 1.2, role: "veg" },
+      { qty: 3, unit: "tbsp", name: "tomato paste", kcalPerUnit: 40, proteinPerUnit: 2, role: "sauce" },
+      { qty: 2, unit: "tbsp", name: "Worcestershire sauce", kcalPerUnit: 24, proteinPerUnit: 0, role: "sauce" },
+      { qty: 2, unit: "cups", name: "low-sodium beef or chicken broth", kcalPerUnit: 20, proteinPerUnit: 2, role: "sauce" },
+      { qty: 2.5, unit: "cups", name: "frozen peas", kcalPerUnit: 118, proteinPerUnit: 8, role: "veg" },
+      { qty: 1.5, unit: "cups", name: "diced carrots", kcalPerUnit: 52, proteinPerUnit: 1.2, role: "veg" },
+      { qty: 1, unit: "cup", name: "corn or green beans", kcalPerUnit: 110, proteinPerUnit: 4, role: "veg" }
+    ],
+    extenderIngredients: [
+      { qty: 2.5, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 3, unit: "cups", name: "cooked green lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 3, unit: "cups", name: "frozen peas", kcalPerUnit: 118, proteinPerUnit: 8, role: "veg" },
+      { qty: 2.5, unit: "cups", name: "diced carrots", kcalPerUnit: 52, proteinPerUnit: 1.2, role: "veg" }
     ],
     instructions: [
       "Sauté onions and garlic, brown turkey, stir in tomato paste, Worcestershire, broth, and veggies, and simmer until thickened.",
@@ -102,11 +145,24 @@ const RECIPES = {
     hisToppingText: "6.5 oz steak + 1.5 cups veggies + 2 slices Provolone",
     hisPotatoMacros: "~750–800 kcal, ~55g protein",
     hisRiceMacros: "~700–750 kcal, ~53g protein",
+    baseYourProteinG: 28,
+    baseHisProteinG: 55,
+    extenderSummary: "Budget extender: stretches sirloin with extra sliced mushrooms, bell peppers, and onions.",
+    extenderNote: "Extender lowers steak from 4.75 lbs to 3 lbs and boosts mushrooms + peppers for bulk.",
     ingredients: [
-      { qty: 4.75, unit: "lbs", name: "thinly sliced sirloin steak" },
-      { qty: 12.5, unit: "cups (~6–7 bell peppers + 2–3 large onions + 16–24 oz mushrooms)", name: "sliced bell peppers, onions, and mushrooms" },
-      { qty: 15, unit: "slices", name: "reduced-fat Provolone cheese" },
-      { qty: 2, unit: "tbsp", name: "olive or avocado oil" }
+      { qty: 4.75, unit: "lbs", name: "thinly sliced sirloin steak", kcalPerUnit: 720, proteinPerUnit: 118, role: "protein" },
+      { qty: 5, unit: "cups", name: "sliced bell peppers (~3–4 peppers)", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "veg" },
+      { qty: 3.5, unit: "cups", name: "sliced onions (~2 large onions)", kcalPerUnit: 64, proteinPerUnit: 1.8, role: "veg" },
+      { qty: 4, unit: "cups", name: "sliced mushrooms (~12–16 oz)", kcalPerUnit: 15, proteinPerUnit: 2.2, role: "veg" },
+      { qty: 15, unit: "slices", name: "reduced-fat Provolone cheese", kcalPerUnit: 70, proteinPerUnit: 6, role: "dairy" },
+      { qty: 2, unit: "tbsp", name: "olive or avocado oil", kcalPerUnit: 120, proteinPerUnit: 0, role: "fat" }
+    ],
+    extenderIngredients: [
+      { qty: 3, unit: "lbs", name: "thinly sliced sirloin steak", kcalPerUnit: 720, proteinPerUnit: 118, role: "protein" },
+      { qty: 8, unit: "cups", name: "sliced mushrooms (extender)", kcalPerUnit: 15, proteinPerUnit: 2.2, role: "extender" },
+      { qty: 6, unit: "cups", name: "sliced bell peppers (extender)", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "extender" },
+      { qty: 4, unit: "cups", name: "sliced onions", kcalPerUnit: 64, proteinPerUnit: 1.8, role: "veg" },
+      { qty: 15, unit: "slices", name: "reduced-fat Provolone cheese", kcalPerUnit: 70, proteinPerUnit: 6, role: "dairy" }
     ],
     instructions: [
       "Sear sliced sirloin over high heat; remove and sauté peppers, onions, and mushrooms.",
@@ -123,11 +179,20 @@ const RECIPES = {
     hisToppingText: "7 oz chicken + 2 cups broccoli + 1/3 cup sauce + extra cheese",
     hisPotatoMacros: "~700–760 kcal, ~65g protein",
     hisRiceMacros: "~650–710 kcal, ~63g protein",
+    baseYourProteinG: 35,
+    baseHisProteinG: 65,
+    extenderSummary: "Budget extender: adds extra broccoli florets and white beans to lower chicken cost.",
+    extenderNote: "Extender swaps ~1.5 lbs chicken for 3 cups white beans + extra broccoli.",
     ingredients: [
-      { qty: 5.25, unit: "lbs", name: "boneless skinless chicken breast, diced" },
-      { qty: 20, unit: "cups (~6.5–7.5 lbs crowns or 6–7 12-oz bags)", name: "broccoli florets" },
-      { qty: 3, unit: "cups", name: "plain Greek yogurt + sharp cheddar sauce base" },
-      { qty: 1.25, unit: "cups", name: "extra shredded cheddar (for His Portions)" }
+      { qty: 5.25, unit: "lbs", name: "boneless skinless chicken breast, diced", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 20, unit: "cups", name: "broccoli florets (~6.5–7.5 lbs crowns)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" },
+      { qty: 3, unit: "cups", name: "plain Greek yogurt + sharp cheddar sauce base", kcalPerUnit: 240, proteinPerUnit: 25, role: "dairy" },
+      { qty: 1.25, unit: "cups", name: "extra shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 3.75, unit: "lbs", name: "boneless skinless chicken breast, diced", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 3, unit: "cups", name: "white beans, rinsed (extender)", kcalPerUnit: 220, proteinPerUnit: 15, role: "extender" },
+      { qty: 24, unit: "cups", name: "broccoli florets (extender volume)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" }
     ],
     instructions: [
       "Cook diced chicken and steam broccoli.",
@@ -144,11 +209,22 @@ const RECIPES = {
     hisToppingText: "7.5 oz pork + 1.5 cups veggies + pico + 1/4 cup Greek yogurt",
     hisPotatoMacros: "~730–790 kcal, ~60g protein",
     hisRiceMacros: "~680–740 kcal, ~58g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 60,
+    extenderSummary: "Budget extender: mixes black beans and extra fajita peppers/onions into the shredded pork.",
+    extenderNote: "Extender adds 3.5 cups black beans to stretch pork loin.",
     ingredients: [
-      { qty: 5.5, unit: "lbs", name: "lean pork loin, shredded" },
-      { qty: 12.5, unit: "cups (~6–7 bell peppers + 2–3 large onions)", name: "sliced bell peppers and onions" },
-      { qty: 3, unit: "cups", name: "pico de gallo" },
-      { qty: 2.25, unit: "cups", name: "plain Greek yogurt" }
+      { qty: 5.5, unit: "lbs", name: "lean pork loin, shredded", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 7.5, unit: "cups", name: "sliced bell peppers", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "veg" },
+      { qty: 5, unit: "cups", name: "sliced onions", kcalPerUnit: 64, proteinPerUnit: 1.8, role: "veg" },
+      { qty: 3, unit: "cups", name: "pico de gallo", kcalPerUnit: 36, proteinPerUnit: 1, role: "sauce" },
+      { qty: 2.25, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 3.5, unit: "lbs", name: "lean pork loin, shredded", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 3.5, unit: "cups", name: "black beans, rinsed (extender)", kcalPerUnit: 227, proteinPerUnit: 15, role: "extender" },
+      { qty: 9, unit: "cups", name: "sliced bell peppers", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "veg" },
+      { qty: 6, unit: "cups", name: "sliced onions", kcalPerUnit: 64, proteinPerUnit: 1.8, role: "veg" }
     ],
     instructions: [
       "Braise or pressure-cook pork loin with orange/lime juice, cumin, and garlic until shreddable.",
@@ -165,11 +241,22 @@ const RECIPES = {
     hisToppingText: "7 oz chicken + 1 cup salad + 1/4 cup tzatziki + 2 tbsp feta",
     hisPotatoMacros: "~750–810 kcal, ~60g protein",
     hisRiceMacros: "~700–760 kcal, ~58g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 60,
+    extenderSummary: "Budget extender: adds chickpeas and extra cucumber/tomato salad.",
+    extenderNote: "Extender adds 3 cups chickpeas to reduce chicken needed.",
     ingredients: [
-      { qty: 5, unit: "lbs", name: "chicken breast, marinated in lemon, garlic & oregano" },
-      { qty: 7.5, unit: "cups (~3–4 English cucumbers + 6–8 Roma tomatoes)", name: "diced cucumber and tomato" },
-      { qty: 3, unit: "cups", name: "tzatziki" },
-      { qty: 1, unit: "cup", name: "reduced-fat crumbled feta" }
+      { qty: 5, unit: "lbs", name: "chicken breast, marinated in lemon, garlic & oregano", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 4, unit: "cups", name: "diced cucumber", kcalPerUnit: 16, proteinPerUnit: 0.7, role: "veg" },
+      { qty: 3.5, unit: "cups", name: "diced tomatoes", kcalPerUnit: 32, proteinPerUnit: 1.6, role: "veg" },
+      { qty: 3, unit: "cups", name: "tzatziki", kcalPerUnit: 150, proteinPerUnit: 7, role: "sauce" },
+      { qty: 1, unit: "cup", name: "reduced-fat crumbled feta", kcalPerUnit: 300, proteinPerUnit: 21, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 3.5, unit: "lbs", name: "chicken breast, marinated", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 3, unit: "cups", name: "chickpeas, rinsed (extender)", kcalPerUnit: 269, proteinPerUnit: 14.5, role: "extender" },
+      { qty: 5, unit: "cups", name: "diced cucumber", kcalPerUnit: 16, proteinPerUnit: 0.7, role: "veg" },
+      { qty: 4, unit: "cups", name: "diced tomatoes", kcalPerUnit: 32, proteinPerUnit: 1.6, role: "veg" }
     ],
     instructions: [
       "Grill or bake marinated chicken and slice.",
@@ -186,12 +273,21 @@ const RECIPES = {
     hisToppingText: "8 oz adobo chicken + 1.5 cups cabbage + 1 egg",
     hisPotatoMacros: "~780–830 kcal, ~72g protein",
     hisRiceMacros: "~730–780 kcal, ~70g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 72,
+    extenderSummary: "Budget extender: uses chicken leg quarters/thighs + extra garlic cabbage.",
+    extenderNote: "Extender adds 4 cups garlic cabbage to stretch adobo sauce.",
     ingredients: [
-      { qty: 5.75, unit: "lbs", name: "chicken breast/thigh mix" },
-      { qty: 0.75, unit: "cup", name: "soy sauce" },
-      { qty: 0.5, unit: "cup", name: "cane or white vinegar" },
-      { qty: 12.5, unit: "cups (~2 medium green cabbages or 2–3 14-oz bags)", name: "shredded cabbage, sautéed with garlic" },
-      { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)" }
+      { qty: 5.75, unit: "lbs", name: "chicken breast/thigh mix", kcalPerUnit: 748, proteinPerUnit: 132, role: "protein" },
+      { qty: 0.75, unit: "cup", name: "soy sauce", kcalPerUnit: 100, proteinPerUnit: 10, role: "sauce" },
+      { qty: 0.5, unit: "cup", name: "cane or white vinegar", kcalPerUnit: 20, proteinPerUnit: 0, role: "sauce" },
+      { qty: 12.5, unit: "cups", name: "shredded cabbage, sautéed with garlic", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
+    ],
+    extenderIngredients: [
+      { qty: 4.5, unit: "lbs", name: "chicken leg quarters/thighs", kcalPerUnit: 820, proteinPerUnit: 118, role: "protein" },
+      { qty: 16.5, unit: "cups", name: "shredded cabbage, sautéed with garlic (extender)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     instructions: [
       "Simmer chicken with garlic, bay leaves, peppercorns, soy sauce, and vinegar until tender.",
@@ -208,11 +304,21 @@ const RECIPES = {
     hisToppingText: "1.5 cans tuna salad + 1.5 slices cheddar",
     hisPotatoMacros: "~680–730 kcal, ~68g protein",
     hisRiceMacros: "~630–680 kcal, ~66g protein",
+    baseYourProteinG: 30,
+    baseHisProteinG: 68,
+    extenderSummary: "Budget extender: folds in diced celery/cucumbers and extra Greek yogurt.",
+    extenderNote: "Extender adds 2 cups diced celery & extra yogurt for volume.",
     ingredients: [
-      { qty: 10, unit: "cans", name: "chunk light tuna, drained" },
-      { qty: 2.5, unit: "cups", name: "Greek yogurt + sriracha/hot sauce" },
-      { qty: 1.5, unit: "cups", name: "diced dill pickles and celery" },
-      { qty: 10, unit: "slices", name: "reduced-fat cheddar" }
+      { qty: 10, unit: "cans", name: "chunk light tuna, drained", kcalPerUnit: 100, proteinPerUnit: 22, role: "protein" },
+      { qty: 2.5, unit: "cups", name: "Greek yogurt + sriracha/hot sauce", kcalPerUnit: 140, proteinPerUnit: 23, role: "dairy" },
+      { qty: 0.75, unit: "cup", name: "diced dill pickles", kcalPerUnit: 15, proteinPerUnit: 0.3, role: "veg" },
+      { qty: 0.75, unit: "cup", name: "diced celery", kcalPerUnit: 16, proteinPerUnit: 0.7, role: "veg" },
+      { qty: 10, unit: "slices", name: "reduced-fat cheddar", kcalPerUnit: 70, proteinPerUnit: 6, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 8, unit: "cans", name: "chunk light tuna, drained", kcalPerUnit: 100, proteinPerUnit: 22, role: "protein" },
+      { qty: 2.75, unit: "cups", name: "diced celery & pickles (extender)", kcalPerUnit: 16, proteinPerUnit: 0.5, role: "extender" },
+      { qty: 3, unit: "cups", name: "Greek yogurt + sriracha", kcalPerUnit: 140, proteinPerUnit: 23, role: "dairy" }
     ],
     instructions: [
       "Mix drained tuna with Greek yogurt, hot sauce, pickles, and celery.",
@@ -229,11 +335,20 @@ const RECIPES = {
     hisToppingText: "1 cup cottage cheese + 3 eggs + 3 tbsp bacon bits + 1/4 cup cheddar",
     hisPotatoMacros: "~760–810 kcal, ~62g protein",
     hisRiceMacros: "~710–760 kcal, ~60g protein",
+    baseYourProteinG: 28,
+    baseHisProteinG: 62,
+    extenderSummary: "Budget extender: boosts cottage cheese and adds sautéed spinach.",
+    extenderNote: "Extender adds 6 cups spinach to lower egg/bacon cost.",
     ingredients: [
-      { qty: 7.5, unit: "cups", name: "low-fat cottage cheese, whipped" },
-      { qty: 20, unit: "large", name: "hard-boiled eggs" },
-      { qty: 1.25, unit: "cups", name: "center-cut bacon bits" },
-      { qty: 1.25, unit: "cups", name: "shredded cheddar (for His Portions)" }
+      { qty: 7.5, unit: "cups", name: "low-fat cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
+      { qty: 20, unit: "large", name: "hard-boiled eggs", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" },
+      { qty: 1.25, unit: "cups", name: "center-cut bacon bits", kcalPerUnit: 280, proteinPerUnit: 28, role: "protein" },
+      { qty: 1.25, unit: "cups", name: "shredded cheddar (for His Portions)", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 9, unit: "cups", name: "low-fat cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
+      { qty: 6, unit: "cups", name: "sautéed spinach (extender)", kcalPerUnit: 40, proteinPerUnit: 5, role: "extender" },
+      { qty: 15, unit: "large", name: "hard-boiled eggs", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     instructions: [
       "Blend or whip cottage cheese until smooth.",
@@ -250,14 +365,23 @@ const RECIPES = {
     hisToppingText: "8 oz gochujang pork + 1.5 cups slaw + 1 jammy egg",
     hisPotatoMacros: "~790–840 kcal, ~70g protein",
     hisRiceMacros: "~735–785 kcal, ~68g protein",
+    baseYourProteinG: 31,
+    baseHisProteinG: 70,
+    extenderSummary: "Budget extender: stretches pork loin with extra cabbage slaw and edamame.",
+    extenderNote: "Extender adds 3 cups shelled edamame + extra slaw.",
     ingredients: [
-      { qty: 4.5, unit: "lbs", name: "lean pork loin" },
-      { qty: 0.5, unit: "cup", name: "gochujang" },
-      { qty: 0.5, unit: "cup", name: "low-sodium soy sauce" },
-      { qty: 3, unit: "tbsp", name: "rice vinegar (for pork)" },
-      { qty: 3.5, unit: "tbsp", name: "rice vinegar (for slaw)" },
-      { qty: 12.5, unit: "cups (~2–3 14–16 oz bags coleslaw mix)", name: "coleslaw mix" },
-      { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)" }
+      { qty: 4.5, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 0.5, unit: "cup", name: "gochujang", kcalPerUnit: 360, proteinPerUnit: 6, role: "sauce" },
+      { qty: 0.5, unit: "cup", name: "low-sodium soy sauce", kcalPerUnit: 70, proteinPerUnit: 8, role: "sauce" },
+      { qty: 3, unit: "tbsp", name: "rice vinegar (for pork)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
+      { qty: 3.5, unit: "tbsp", name: "rice vinegar (for slaw)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
+      { qty: 12.5, unit: "cups", name: "coleslaw mix (~2–3 14–16 oz bags)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" },
+      { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)", kcalPerUnit: 72, proteinPerUnit: 6.3, role: "protein" }
+    ],
+    extenderIngredients: [
+      { qty: 3, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 3, unit: "cups", name: "shelled edamame (extender)", kcalPerUnit: 188, proteinPerUnit: 18.5, role: "extender" },
+      { qty: 16, unit: "cups", name: "coleslaw mix (extender volume)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" }
     ],
     instructions: [
       "Pressure-cook pork with gochujang, soy sauce, vinegar, garlic, and ginger; shred and toss in glaze.",
@@ -274,11 +398,20 @@ const RECIPES = {
     hisToppingText: "1.5 cups mix + 1/4 cup cheddar + 2 tbsp Greek yogurt",
     hisPotatoMacros: "~760–810 kcal, ~60g protein",
     hisRiceMacros: "~710–760 kcal, ~58g protein",
+    baseYourProteinG: 27,
+    baseHisProteinG: 60,
+    extenderSummary: "Budget extender: shifts to 70/30 lentils-to-turkey with extra diced bell peppers.",
+    extenderNote: "Extender adds 2 more cups lentils & 3 cups diced peppers.",
     ingredients: [
-      { qty: 3, unit: "lbs", name: "93/7 lean ground turkey" },
-      { qty: 5, unit: "cups (~2 cups dry lentils or 3 15-oz cans, rinsed)", name: "cooked brown/green lentils" },
-      { qty: 3, unit: "cups", name: "tomato sauce + Worcestershire + mustard" },
-      { qty: 2, unit: "cups", name: "plain Greek yogurt" }
+      { qty: 3, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 5, unit: "cups", name: "cooked brown/green lentils", kcalPerUnit: 230, proteinPerUnit: 18, role: "protein" },
+      { qty: 3, unit: "cups", name: "tomato sauce + Worcestershire + mustard", kcalPerUnit: 90, proteinPerUnit: 3, role: "sauce" },
+      { qty: 2, unit: "cups", name: "plain Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 2, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 7, unit: "cups", name: "cooked brown/green lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 3, unit: "cups", name: "diced bell peppers (extender)", kcalPerUnit: 39, proteinPerUnit: 1.5, role: "veg" }
     ],
     instructions: [
       "Brown turkey, fold in cooked lentils and sauce, and simmer 15 minutes.",
@@ -295,11 +428,20 @@ const RECIPES = {
     hisToppingText: "7 oz chicken + 1/2 cup pinto beans + 1 cup slaw",
     hisPotatoMacros: "~770–820 kcal, ~70g protein",
     hisRiceMacros: "~720–770 kcal, ~68g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 70,
+    extenderSummary: "Budget extender: doubles pinto beans and adds extra cabbage slaw.",
+    extenderNote: "Extender adds 3.5 cups pinto beans to cut chicken cost.",
     ingredients: [
-      { qty: 5, unit: "lbs", name: "chicken breast, shredded" },
-      { qty: 1.5, unit: "cups", name: "no-sugar-added BBQ sauce" },
-      { qty: 3.75, unit: "cups (~2.5–3 15-oz cans pinto beans, drained/rinsed)", name: "pinto beans, rinsed" },
-      { qty: 7.5, unit: "cups (~1.5 16-oz bags slaw mix + 1.5 cups Greek yogurt dressing)", name: "Greek yogurt coleslaw" }
+      { qty: 5, unit: "lbs", name: "chicken breast, shredded", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 1.5, unit: "cups", name: "no-sugar-added BBQ sauce", kcalPerUnit: 140, proteinPerUnit: 0, role: "sauce" },
+      { qty: 3.75, unit: "cups", name: "pinto beans, rinsed", kcalPerUnit: 245, proteinPerUnit: 15, role: "protein" },
+      { qty: 7.5, unit: "cups", name: "Greek yogurt coleslaw", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" }
+    ],
+    extenderIngredients: [
+      { qty: 3.25, unit: "lbs", name: "chicken breast, shredded", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 7.25, unit: "cups", name: "pinto beans, rinsed (extender)", kcalPerUnit: 245, proteinPerUnit: 15, role: "extender" },
+      { qty: 10, unit: "cups", name: "Greek yogurt coleslaw", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" }
     ],
     instructions: [
       "Toss shredded chicken with BBQ sauce and warm pinto beans.",
@@ -316,11 +458,20 @@ const RECIPES = {
     hisToppingText: "8 oz pork + 1 cup onions + 1 egg",
     hisPotatoMacros: "~790–840 kcal, ~72g protein",
     hisRiceMacros: "~740–790 kcal, ~70g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 72,
+    extenderSummary: "Budget extender: adds extra caramelized onions and hard-boiled eggs.",
+    extenderNote: "Extender adds 4 cups onions & 5 extra eggs to stretch pork loin.",
     ingredients: [
-      { qty: 5.75, unit: "lbs", name: "lean pork loin" },
-      { qty: 0.75, unit: "cup", name: "soy sauce + calamansi/lemon juice" },
-      { qty: 7.5, unit: "cups (~4–5 large yellow/sweet onions)", name: "sliced onions, caramelized" },
-      { qty: 5, unit: "large", name: "eggs (for His Portions)" }
+      { qty: 5.75, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 0.75, unit: "cup", name: "soy sauce + calamansi/lemon juice", kcalPerUnit: 80, proteinPerUnit: 8, role: "sauce" },
+      { qty: 7.5, unit: "cups", name: "sliced onions, caramelized (~4–5 large)", kcalPerUnit: 90, proteinPerUnit: 1.8, role: "veg" },
+      { qty: 5, unit: "large", name: "eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
+    ],
+    extenderIngredients: [
+      { qty: 4, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
+      { qty: 11.5, unit: "cups", name: "sliced onions, caramelized (extender)", kcalPerUnit: 90, proteinPerUnit: 1.8, role: "extender" },
+      { qty: 10, unit: "large", name: "eggs (extender protein)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "extender" }
     ],
     instructions: [
       "Caramelize onions and set aside; sear and braise pork in citrus-soy marinade until tender.",
@@ -337,11 +488,20 @@ const RECIPES = {
     hisToppingText: "8 oz chicken + 1.5 cups slaw + 1 egg",
     hisPotatoMacros: "~780–830 kcal, ~72g protein",
     hisRiceMacros: "~730–780 kcal, ~70g protein",
+    baseYourProteinG: 32,
+    baseHisProteinG: 72,
+    extenderSummary: "Budget extender: adds extra sesame cabbage slaw and edamame.",
+    extenderNote: "Extender adds 3 cups edamame + extra slaw.",
     ingredients: [
-      { qty: 5.75, unit: "lbs", name: "chicken breast" },
-      { qty: 1.5, unit: "cups", name: "light teriyaki glaze" },
-      { qty: 12.5, unit: "cups (~2–3 14-oz bags slaw mix + sesame dressing)", name: "sesame cabbage slaw" },
-      { qty: 5, unit: "large", name: "eggs (for His Portions)" }
+      { qty: 5.75, unit: "lbs", name: "chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 1.5, unit: "cups", name: "light teriyaki glaze", kcalPerUnit: 260, proteinPerUnit: 4, role: "sauce" },
+      { qty: 12.5, unit: "cups", name: "sesame cabbage slaw", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" },
+      { qty: 5, unit: "large", name: "eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
+    ],
+    extenderIngredients: [
+      { qty: 4, unit: "lbs", name: "chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
+      { qty: 3, unit: "cups", name: "shelled edamame (extender)", kcalPerUnit: 188, proteinPerUnit: 18.5, role: "extender" },
+      { qty: 16, unit: "cups", name: "sesame cabbage slaw (extender volume)", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" }
     ],
     instructions: [
       "Cook chicken and glaze with teriyaki sauce until glossy.",
@@ -358,11 +518,21 @@ const RECIPES = {
     hisToppingText: "1 cup mix + 6 oz chicken + 2 tbsp Parmesan",
     hisPotatoMacros: "~740–790 kcal, ~76g protein",
     hisRiceMacros: "~690–740 kcal, ~74g protein",
+    baseYourProteinG: 26,
+    baseHisProteinG: 76,
+    extenderSummary: "Budget extender: swaps part of his chicken boost for white beans and extra spinach.",
+    extenderNote: "Extender adds 2.5 cups white beans + extra spinach.",
     ingredients: [
-      { qty: 7.5, unit: "cups", name: "cottage cheese, whipped" },
-      { qty: 6, unit: "cups (~10 oz frozen chopped spinach + 2 14-oz cans artichoke hearts)", name: "chopped spinach & artichoke hearts" },
-      { qty: 30, unit: "oz", name: "cooked chicken (for His Portions)" },
-      { qty: 1, unit: "cup", name: "grated Parmesan" }
+      { qty: 7.5, unit: "cups", name: "cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
+      { qty: 3, unit: "cups", name: "chopped spinach (~10 oz frozen)", kcalPerUnit: 40, proteinPerUnit: 5, role: "veg" },
+      { qty: 3, unit: "cups", name: "artichoke hearts, chopped (~2 14-oz cans)", kcalPerUnit: 120, proteinPerUnit: 5, role: "veg" },
+      { qty: 30, unit: "oz", name: "cooked chicken (for His Portions)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" },
+      { qty: 1, unit: "cup", name: "grated Parmesan", kcalPerUnit: 430, proteinPerUnit: 38, role: "dairy" }
+    ],
+    extenderIngredients: [
+      { qty: 8, unit: "cups", name: "cottage cheese, whipped", kcalPerUnit: 180, proteinPerUnit: 24, role: "dairy" },
+      { qty: 2.5, unit: "cups", name: "white beans, rinsed (extender)", kcalPerUnit: 220, proteinPerUnit: 15, role: "extender" },
+      { qty: 15, unit: "oz", name: "cooked chicken (for His Portions)", kcalPerUnit: 46.8, proteinPerUnit: 8.8, role: "protein" }
     ],
     instructions: [
       "Combine whipped cottage cheese, chopped spinach, artichokes, garlic, and Parmesan.",
@@ -379,11 +549,20 @@ const RECIPES = {
     hisToppingText: "8 oz turkey mix + 1.5 cups broccoli + 1 egg",
     hisPotatoMacros: "~770–820 kcal, ~70g protein",
     hisRiceMacros: "~720–770 kcal, ~68g protein",
+    baseYourProteinG: 31,
+    baseHisProteinG: 70,
+    extenderSummary: "Budget extender: mixes lentils and extra broccoli into the honey-garlic turkey.",
+    extenderNote: "Extender adds 3 cups cooked lentils + extra broccoli.",
     ingredients: [
-      { qty: 5.75, unit: "lbs", name: "93/7 lean ground turkey" },
-      { qty: 12.5, unit: "cups (~4–5 lbs crowns or 4–5 12-oz bags)", name: "steamed broccoli" },
-      { qty: 0.75, unit: "cup", name: "honey-garlic-soy sauce" },
-      { qty: 5, unit: "large", name: "eggs (for His Portions)" }
+      { qty: 5.75, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 12.5, unit: "cups", name: "steamed broccoli (~4–5 lbs crowns)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" },
+      { qty: 0.75, unit: "cup", name: "honey-garlic-soy sauce", kcalPerUnit: 240, proteinPerUnit: 4, role: "sauce" },
+      { qty: 5, unit: "large", name: "eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
+    ],
+    extenderIngredients: [
+      { qty: 3.5, unit: "lbs", name: "93/7 lean ground turkey", kcalPerUnit: 680, proteinPerUnit: 92, role: "protein" },
+      { qty: 3, unit: "cups", name: "cooked brown lentils (extender)", kcalPerUnit: 230, proteinPerUnit: 18, role: "extender" },
+      { qty: 16, unit: "cups", name: "steamed broccoli (extender volume)", kcalPerUnit: 31, proteinPerUnit: 2.6, role: "veg" }
     ],
     instructions: [
       "Brown ground turkey, stir in honey-garlic-soy sauce until thickened, and serve with broccoli.",
@@ -399,9 +578,9 @@ const RECIPES = {
     sourceUrl: "https://www.cookedbyjulie.com/cream-cheese-cornbread-muffins/",
     added: [],
     removed: [],
-    yourPortion: "1 muffin (~223 kcal base; fits ~18–20% of a 1,200 kcal deficit day)",
+    yourPortion: "1 muffin (~223 kcal base)",
     yourMacros: "~223 kcal, ~4g protein",
-    hisPortion: "1–2 muffins (~223–446 kcal base; fits ~11–22% of a 2,000 kcal deficit day)",
+    hisPortion: "1–2 muffins (~223–446 kcal base)",
     hisMacros: "~223–446 kcal, ~4–8g protein",
     ingredients: [
       { qty: 1, unit: "cup", name: "all-purpose flour (batter)" },
@@ -419,14 +598,7 @@ const RECIPES = {
     ],
     instructions: [
       "Preheat oven to 350°F and line a muffin pan with 10 muffin liners.",
-      "In a large bowl, whisk together the flour, cornmeal, baking powder, and salt.",
-      "In a separate bowl, whisk together the melted butter, vegetable oil, granulated sugar, milk, and eggs until well combined.",
-      "Add the wet ingredients to the dry ingredients and mix just until combined—do not overmix.",
-      "Divide the batter evenly among the 10 prepared muffin cups.",
-      "In a small bowl, mix the softened cream cheese, 2 tbsp granulated sugar, and 1 tsp flour until smooth.",
-      "Using a mini cookie scoop, add about 1/2 tablespoon of the cream cheese mixture on top of each muffin.",
-      "Bake for 13–14 minutes at 350°F until set and a toothpick inserted into the cornbread comes out clean.",
-      "Cool in the pan for a few minutes before transferring to a wire rack; serve warm."
+      "Bake for 13–14 minutes at 350°F until set."
     ]
   }
 };
