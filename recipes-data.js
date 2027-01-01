@@ -6,7 +6,7 @@ const RECIPES = {
     yourToppingText: "1/2 cup chili + 1 cup shredded cabbage + 2 tbsp reduced-fat Mexican cheese + 2 tbsp plain Greek yogurt",
     yourPotatoMacros: "~370–400 kcal, ~30g protein",
     yourRiceMacros: "~345–375 kcal, ~29g protein",
-    hisToppingText: "1 cup chili + 6 oz diced chicken/beef + 1 cup shredded cabbage + 1/4 cup reduced-fat Mexican cheese + 1/4 cup plain Greek yogurt",
+    hisToppingText: "1 cup chili + 6 oz diced chicken/beef + 1 cup diced bell peppers & zucchini + 1/4 cup reduced-fat Mexican cheese + 1/4 cup plain Greek yogurt",
     hisPotatoMacros: "~1,005 kcal, ~75g protein",
     hisRiceMacros: "~950 kcal, ~73g protein",
     baseYourProteinG: 30,
@@ -19,7 +19,8 @@ const RECIPES = {
       { qty: 2, unit: "cans (15 oz)", name: "dark red kidney beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
       { qty: 1, unit: "can (15 oz)", name: "black beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
       { qty: 1, unit: "can (14.5 oz)", name: "fire-roasted diced tomatoes (with juices)", kcalPerUnit: 90, proteinPerUnit: 3, role: "veg" },
-      { qty: 10, unit: "cups", name: "shredded green cabbage (1 cup per bowl)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 5, unit: "cups", name: "shredded green cabbage (for Your Portions)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 5, unit: "cups", name: "diced bell peppers & zucchini (for His Portions)", kcalPerUnit: 25, proteinPerUnit: 1.2, role: "veg" },
       { qty: 1.875, unit: "cups", name: "reduced-fat Mexican blend shredded cheese", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
       { qty: 1.875, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" },
       { qty: 1.5, unit: "tbsp", name: "chili powder", kcalPerUnit: 12, proteinPerUnit: 0.6, role: "seasoning" },
@@ -36,14 +37,15 @@ const RECIPES = {
       { qty: 2, unit: "cans (15 oz)", name: "dark red kidney beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
       { qty: 1, unit: "can (15 oz)", name: "black beans, drained & rinsed", kcalPerUnit: 330, proteinPerUnit: 21, role: "protein" },
       { qty: 1, unit: "can (14.5 oz)", name: "fire-roasted diced tomatoes (with juices)", kcalPerUnit: 90, proteinPerUnit: 3, role: "veg" },
-      { qty: 12.5, unit: "cups", name: "shredded green cabbage (extender volume)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 6.25, unit: "cups", name: "shredded green cabbage (for Your Portions)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 6.25, unit: "cups", name: "diced bell peppers & zucchini (for His Portions)", kcalPerUnit: 25, proteinPerUnit: 1.2, role: "extender" },
       { qty: 1.875, unit: "cups", name: "reduced-fat Mexican blend shredded cheese", kcalPerUnit: 320, proteinPerUnit: 28, role: "dairy" },
       { qty: 1.875, unit: "cups", name: "plain nonfat Greek yogurt", kcalPerUnit: 130, proteinPerUnit: 23, role: "dairy" }
     ],
     instructions: [
       "Brown ground meat with chili powder, cumin, garlic powder, smoked paprika, salt, and pepper; drain excess fat.",
       "Stir in kidney beans, black beans, and fire-roasted diced tomatoes (plus cooked lentils in Extender mode) and simmer 20–25 minutes.",
-      "Portion into 10 containers over your potato or rice base; keep shredded cabbage, cheese, and Greek yogurt separate until serving."
+      "Portion into 10 containers over your potato or rice base; top yours with shredded cabbage and his with diced bell peppers & zucchini. Keep cheese and Greek yogurt separate until serving."
     ]
   },
   "buffalo-chicken": {
@@ -286,7 +288,7 @@ const RECIPES = {
     yourToppingText: "3.5 oz adobo chicken + 1 cup cabbage",
     yourPotatoMacros: "~360–390 kcal, ~32g protein",
     yourRiceMacros: "~335–365 kcal, ~31g protein",
-    hisToppingText: "8 oz adobo chicken + 1.5 cups cabbage + 1 egg",
+    hisToppingText: "8 oz adobo chicken + 1.5 cups garlic green beans + 1 egg",
     hisPotatoMacros: "~780–830 kcal, ~72g protein",
     hisRiceMacros: "~730–780 kcal, ~70g protein",
     baseYourProteinG: 32,
@@ -297,18 +299,20 @@ const RECIPES = {
       { qty: 5.75, unit: "lbs", name: "chicken breast/thigh mix", kcalPerUnit: 748, proteinPerUnit: 132, role: "protein" },
       { qty: 0.75, unit: "cup", name: "soy sauce", kcalPerUnit: 100, proteinPerUnit: 10, role: "sauce" },
       { qty: 0.5, unit: "cup", name: "cane or white vinegar", kcalPerUnit: 20, proteinPerUnit: 0, role: "sauce" },
-      { qty: 12.5, unit: "cups", name: "shredded cabbage", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 5, unit: "cups", name: "shredded garlic cabbage (for Your Portions)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "veg" },
+      { qty: 7.5, unit: "cups", name: "garlic green beans, cut 1-inch (for His Portions)", kcalPerUnit: 31, proteinPerUnit: 1.8, role: "veg" },
       { qty: 10, unit: "cloves", name: "garlic, minced (divided for adobo & cabbage)", kcalPerUnit: 4.5, proteinPerUnit: 0.2, role: "seasoning" },
       { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     extenderIngredients: [
       { qty: 4.5, unit: "lbs", name: "chicken leg quarters/thighs", kcalPerUnit: 820, proteinPerUnit: 118, role: "protein" },
-      { qty: 16.5, unit: "cups", name: "shredded cabbage, sautéed with garlic (extender)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 6.5, unit: "cups", name: "shredded cabbage, sautéed with garlic (for Your Portions)", kcalPerUnit: 22, proteinPerUnit: 1.1, role: "extender" },
+      { qty: 10, unit: "cups", name: "garlic green beans, cut 1-inch (for His Portions)", kcalPerUnit: 31, proteinPerUnit: 1.8, role: "extender" },
       { qty: 5, unit: "large", name: "hard-boiled eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     instructions: [
       "Simmer chicken with garlic, bay leaves, peppercorns, soy sauce, and vinegar until tender.",
-      "Sauté garlic cabbage and portion with adobo sauce."
+      "Sauté garlic cabbage for your bowls and garlic green beans for his; portion with adobo sauce."
     ]
   },
   "spicy-tuna-melt": {
@@ -380,7 +384,7 @@ const RECIPES = {
     yourToppingText: "3.5 oz gochujang pork + 1 cup slaw",
     yourPotatoMacros: "~360–390 kcal, ~31g protein",
     yourRiceMacros: "~335–365 kcal, ~30g protein",
-    hisToppingText: "8 oz gochujang pork + 1.5 cups slaw + 1 jammy egg",
+    hisToppingText: "8 oz gochujang pork + 1.5 cups broccoli & bell peppers + 1 jammy egg",
     hisPotatoMacros: "~790–840 kcal, ~70g protein",
     hisRiceMacros: "~735–785 kcal, ~68g protein",
     baseYourProteinG: 31,
@@ -393,7 +397,8 @@ const RECIPES = {
       { qty: 0.5, unit: "cup", name: "low-sodium soy sauce", kcalPerUnit: 70, proteinPerUnit: 8, role: "sauce" },
       { qty: 3, unit: "tbsp", name: "rice vinegar (for pork)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
       { qty: 3.5, unit: "tbsp", name: "rice vinegar (for slaw)", kcalPerUnit: 0, proteinPerUnit: 0, role: "sauce" },
-      { qty: 12.5, unit: "cups", name: "coleslaw mix (~2–3 14–16 oz bags)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" },
+      { qty: 5, unit: "cups", name: "coleslaw mix (for Your Portions)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" },
+      { qty: 7.5, unit: "cups", name: "steamed broccoli florets & diced bell peppers (for His Portions)", kcalPerUnit: 32, proteinPerUnit: 2.2, role: "veg" },
       { qty: 5, unit: "large", name: "eggs, jammy-boiled 6.5 min (for His Portions)", kcalPerUnit: 72, proteinPerUnit: 6.3, role: "protein" },
       { qty: 1.5, unit: "tbsp", name: "toasted sesame oil (for slaw)", kcalPerUnit: 120, proteinPerUnit: 0, role: "fat" },
       { qty: 2, unit: "tbsp", name: "sesame seeds (for slaw)", kcalPerUnit: 52, proteinPerUnit: 1.6, role: "seasoning" }
@@ -401,11 +406,12 @@ const RECIPES = {
     extenderIngredients: [
       { qty: 3, unit: "lbs", name: "lean pork loin", kcalPerUnit: 650, proteinPerUnit: 96, role: "protein" },
       { qty: 3, unit: "cups", name: "shelled edamame (extender)", kcalPerUnit: 188, proteinPerUnit: 18.5, role: "extender" },
-      { qty: 16, unit: "cups", name: "coleslaw mix (extender volume)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" }
+      { qty: 6.5, unit: "cups", name: "coleslaw mix (for Your Portions)", kcalPerUnit: 25, proteinPerUnit: 1, role: "veg" },
+      { qty: 9.5, unit: "cups", name: "steamed broccoli florets & diced bell peppers (for His Portions)", kcalPerUnit: 32, proteinPerUnit: 2.2, role: "veg" }
     ],
     instructions: [
       "Pressure-cook pork with gochujang, soy sauce, vinegar, garlic, and ginger; shred and toss in glaze.",
-      "Keep coleslaw dry during prep; dress right before serving."
+      "Keep your coleslaw dry during prep and dress right before serving; pair his bowls with steamed broccoli and bell peppers."
     ]
   },
   "lentil-turkey-sloppy-joe": {
@@ -446,7 +452,7 @@ const RECIPES = {
     yourToppingText: "3 oz chicken + 1/4 cup pinto beans + 1/2 cup slaw",
     yourPotatoMacros: "~360–390 kcal, ~32g protein",
     yourRiceMacros: "~335–365 kcal, ~31g protein",
-    hisToppingText: "7 oz chicken + 1/2 cup pinto beans + 1 cup slaw",
+    hisToppingText: "7 oz chicken + 1/2 cup pinto beans + 1 cup roasted zucchini & bell peppers",
     hisPotatoMacros: "~770–820 kcal, ~70g protein",
     hisRiceMacros: "~720–770 kcal, ~68g protein",
     baseYourProteinG: 32,
@@ -457,16 +463,18 @@ const RECIPES = {
       { qty: 5, unit: "lbs", name: "chicken breast, shredded", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
       { qty: 1.5, unit: "cups", name: "no-sugar-added BBQ sauce", kcalPerUnit: 140, proteinPerUnit: 0, role: "sauce" },
       { qty: 3.75, unit: "cups", name: "pinto beans, rinsed", kcalPerUnit: 245, proteinPerUnit: 15, role: "protein" },
-      { qty: 7.5, unit: "cups", name: "Greek yogurt coleslaw", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" }
+      { qty: 2.5, unit: "cups", name: "Greek yogurt coleslaw (for Your Portions)", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" },
+      { qty: 5, unit: "cups", name: "roasted zucchini & bell peppers (for His Portions)", kcalPerUnit: 25, proteinPerUnit: 1.2, role: "veg" }
     ],
     extenderIngredients: [
       { qty: 3.25, unit: "lbs", name: "chicken breast, shredded", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
       { qty: 7.25, unit: "cups", name: "pinto beans, rinsed (extender)", kcalPerUnit: 245, proteinPerUnit: 15, role: "extender" },
-      { qty: 10, unit: "cups", name: "Greek yogurt coleslaw", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" }
+      { qty: 3.5, unit: "cups", name: "Greek yogurt coleslaw (for Your Portions)", kcalPerUnit: 65, proteinPerUnit: 3, role: "veg" },
+      { qty: 6.5, unit: "cups", name: "roasted zucchini & bell peppers (for His Portions)", kcalPerUnit: 25, proteinPerUnit: 1.2, role: "veg" }
     ],
     instructions: [
       "Toss shredded chicken with BBQ sauce and warm pinto beans.",
-      "Top bowls with chilled slaw right before eating."
+      "Top your bowls with chilled slaw right before eating; pair his with roasted zucchini & bell peppers."
     ]
   },
   "filipino-pork-bistek": {
@@ -506,7 +514,7 @@ const RECIPES = {
     yourToppingText: "3.5 oz chicken + 1 cup slaw",
     yourPotatoMacros: "~365–395 kcal, ~32g protein",
     yourRiceMacros: "~340–370 kcal, ~31g protein",
-    hisToppingText: "8 oz chicken + 1.5 cups slaw + 1 egg",
+    hisToppingText: "8 oz chicken + 1.5 cups broccoli & snap peas + 1 egg",
     hisPotatoMacros: "~780–830 kcal, ~72g protein",
     hisRiceMacros: "~730–780 kcal, ~70g protein",
     baseYourProteinG: 32,
@@ -516,17 +524,19 @@ const RECIPES = {
     ingredients: [
       { qty: 5.75, unit: "lbs", name: "chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
       { qty: 1.5, unit: "cups", name: "light teriyaki glaze", kcalPerUnit: 260, proteinPerUnit: 4, role: "sauce" },
-      { qty: 12.5, unit: "cups", name: "sesame cabbage slaw", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" },
+      { qty: 5, unit: "cups", name: "sesame cabbage slaw (for Your Portions)", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" },
+      { qty: 7.5, unit: "cups", name: "steamed broccoli & sugar snap peas (for His Portions)", kcalPerUnit: 35, proteinPerUnit: 2.5, role: "veg" },
       { qty: 5, unit: "large", name: "eggs (for His Portions)", kcalPerUnit: 78, proteinPerUnit: 6.3, role: "protein" }
     ],
     extenderIngredients: [
       { qty: 4, unit: "lbs", name: "chicken breast", kcalPerUnit: 748, proteinPerUnit: 141, role: "protein" },
       { qty: 3, unit: "cups", name: "shelled edamame (extender)", kcalPerUnit: 188, proteinPerUnit: 18.5, role: "extender" },
-      { qty: 16, unit: "cups", name: "sesame cabbage slaw (extender volume)", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" }
+      { qty: 6.5, unit: "cups", name: "sesame cabbage slaw (for Your Portions)", kcalPerUnit: 70, proteinPerUnit: 2, role: "veg" },
+      { qty: 9.5, unit: "cups", name: "steamed broccoli & sugar snap peas (for His Portions)", kcalPerUnit: 35, proteinPerUnit: 2.5, role: "veg" }
     ],
     instructions: [
       "Cook chicken and glaze with teriyaki sauce until glossy.",
-      "Pair with sesame slaw and optional egg."
+      "Pair your bowls with sesame slaw and his with steamed broccoli & sugar snap peas plus an optional egg."
     ]
   },
   "cottage-cheese-spinach-artichoke": {

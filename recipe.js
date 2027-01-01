@@ -100,9 +100,14 @@
     return /\(for\s+his/i.test(item.name || "");
   }
 
+  function isYourOnly(item) {
+    return /\(for\s+your/i.test(item.name || "");
+  }
+
   function cleanShortName(name) {
     return (name || "")
       .replace(/\s*\(for\s+his[^)]*\)/gi, "")
+      .replace(/\s*\(for\s+your[^)]*\)/gi, "")
       .replace(/\s*\(extender[^)]*\)/gi, "")
       .replace(/\s*\(with juices\)/gi, "")
       .replace(/\s*\(1 cup per bowl\)/gi, "")
@@ -203,6 +208,7 @@
       if (batchQty <= 0) return;
 
       const hisOnly = isHisOnly(item);
+      const yourOnly = isYourOnly(item);
       const role = (item.role || "").toLowerCase();
 
       // Determine exact per-serving share
@@ -211,6 +217,9 @@
       if (hisOnly) {
         yQty = 0;
         hQty = batchQty / Math.max(hisServings, 0.0001);
+      } else if (yourOnly) {
+        yQty = batchQty / Math.max(yourServings, 0.0001);
+        hQty = 0;
       } else if (role === "veg") {
         // Equal veggie portion per bowl/potato unless marked for His
         yQty = batchQty / Math.max(totalServings, 0.0001);
@@ -234,7 +243,7 @@
       if (role === "seasoning" || role === "fat") return;
 
       // Collapse ingredients that are mixed together while cooking into one measurable amount
-      if (mixRule && !hisOnly && mixRule.match.test(item.name || "")) {
+      if (mixRule && !hisOnly && !yourOnly && mixRule.match.test(item.name || "")) {
         const mixLabel = typeof mixRule.label === "function" ? mixRule.label() : mixRule.label;
         const mixYourAmt = typeof mixRule.yourAmt === "function" ? mixRule.yourAmt() : mixRule.yourAmt;
         const mixHisAmt = typeof mixRule.hisAmt === "function" ? mixRule.hisAmt() : mixRule.hisAmt;
